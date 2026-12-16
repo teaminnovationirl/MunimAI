@@ -48,6 +48,13 @@ class Settings(BaseSettings):
     llm_timeout_s: float = 45.0
     llm_max_retries: int = 2
     llm_cassette_dir: str = "data/llm_cassettes"
+    # Comma-separated purposes allowed to call the live provider; every other purpose stays on the
+    # deterministic mock. Default: only bill reading goes live (judges' own photos).
+    llm_live_purposes: str = "extract_invoice"
+
+    @property
+    def llm_live_purpose_set(self) -> frozenset[str]:
+        return frozenset(p.strip() for p in self.llm_live_purposes.split(",") if p.strip())
 
     embeddings_provider: str = "none"
     embeddings_model: str = ""

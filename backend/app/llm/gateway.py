@@ -20,6 +20,7 @@ from app.llm.cassette import (
     load_cassette,
     save_cassette,
 )
+from app.llm.providers.gemini import GeminiProvider
 from app.llm.providers.mock import MockLLMProvider
 
 logger = get_logger(__name__)
@@ -35,6 +36,22 @@ class LLMGateway:
     def __init__(self, live_provider: LLMProvider | None = None) -> None:
         self._mock = MockLLMProvider()
         self._live = live_provider
+
+    def _live_provider(self) -> LLMProvider | None:
+        """Build the configured live provider lazily (None when no provider/key is set)."""
+        if self._live is not None:
+            return self._live
+        settings = get_settings()
+        if settings.llm_provider == "gemini" and settings.llm_api_key:
+            self._live = GeminiProvider(
+                api_key=settings.llm_api_key,
+                model_vision=settings.llm_model_vision,
+                model_text=settings.llm_model_text,
+                max_retries=settings.llm_max_retries,
+            )
+        elif settings.llm_provider not in ("", "mock"):
+            logger.warning("llm_live_provider_unavailable", provider=settings.llm_provider)
+        return self._live
 
     def _daily_spend_paise(self, db: Session) -> int:
         now_ist = clock.now_ist(session=db)
@@ -148,10 +165,15 @@ class LLMGateway:
             if mode == "replay":
                 raise LLMGatewayError(f"Cassette miss in replay mode for {purpose}:{c_key[:12]}")
 
-        use_mock = mode == "mock" or self._live is None
+        live = None if mode == "mock" else self._live_provider()
+        use_mock = (
+            live is None
+            or purpose not in settings.llm_live_purpose_set
+            # Seeded demo bills keep their golden extraction so the scripted demo never drifts.
+            or self._mock.has_fixture(purpose, parts)
+        )
         if (
             not use_mock
-            and mode == "replay_then_live"
             and db is not None
             and self._daily_spend_paise(db) >= settings.llm_daily_budget_paise
         ):
@@ -160,8 +182,7 @@ class LLMGateway:
             )
             use_mock = True
 
-        provider = self._mock if use_mock else self._live
-        assert provider is not None
+        provider = self._mock if use_mock or live is None else live
 
         res = provider.generate_json(
             purpose=purpose,

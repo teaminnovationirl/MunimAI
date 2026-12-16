@@ -142,6 +142,13 @@ def _load_mock_extractions() -> dict[str, dict[str, Any]]:
 class MockLLMProvider(LLMProvider):
     """Deterministic local provider implementing Appendix C schemas."""
 
+    def has_fixture(self, purpose: str, parts: list[Part]) -> bool:
+        """True when an image is a known demo sample with a golden extraction fixture."""
+        if purpose != "extract_invoice":
+            return False
+        manifest = _load_mock_extractions()
+        return any(p.kind == "image" and p.data and sha256_bytes(p.data) in manifest for p in parts)
+
     def generate_json(
         self,
         *,
