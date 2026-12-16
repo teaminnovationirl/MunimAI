@@ -7,12 +7,14 @@ Done (verified 16 Dec):
 - P0 built. Backend 95 tests, frontend 9 unit, **12 Playwright E2E**, smoke script: all green.
 - Gemini live bill reading (`LLM_PROVIDER=gemini`); demo sample bills stay on golden fixtures.
 - Docker + HF Spaces deploy script (bundled Postgres). GitHub Actions CI (backend, frontend, e2e).
-- New judge landing page, readable agent feed, chat autoscroll.
-- Bugs fixed: recon table empty (run ordering), login limiter locking out shared-IP judges, CSP fonts.
+- Judge landing page, readable agent feed, chat autoscroll; bug fixes (recon ordering, login limiter, CSP).
+- Judge README with screenshots. Deck v2: `docs/MunimAI_Tech4Bharat_2026_Final_v2.pptx`
+  (built by `scripts/build_deck.py`; original deck kept).
 
 Blocked on user: push (GitHub login `Sagar-58` has no write access to `teaminnovationirl/MunimAI`);
 `HF_TOKEN` + `LLM_API_KEY` in `.env` for deploy and live reading.
 
-Next: judge README with screenshots -> PPT copy -> deploy when token arrives -> final verification.
+Next: deploy when token arrives -> live URL into README + deck (`--demo-url`) -> final verification
+and submission checklist.
 
 Details, commands, environment: `docs/HANDOFF.md`.

@@ -58,8 +58,14 @@ Last updated: 16 Dec 2026 (session 1, Claude Code, Opus 5.5).
       Run: `$env:E2E_BASE_URL='http://127.0.0.1:8010'; $env:PW_CHANNEL='chrome'; pnpm exec playwright test`.
       Found and fixed: recon run ordering (empty case table) and login limiter counting successes.
 - [x] 6. `.github/workflows/ci.yml` (backend + frontend + e2e jobs). Not yet run: needs the first push.
-- [ ] 7. README for judges (live link, screenshots, architecture, metrics, how to run, tests).
-- [ ] 8. PPT update with screenshots + measured numbers (new file in docs/).
+- [x] 7. README for judges (screenshots in `docs/screenshots/`, golden ledger, architecture, tests).
+      Live demo line says "_added after deployment_": replace it with the hf.space URL after deploy.
+- [x] 8. Deck `docs/MunimAI_Tech4Bharat_2026_Final_v2.pptx` (17 slides; original kept). New slides
+      12-14 (screenshots, demo month in rupees, test evidence); slide 11 corrected to what runs;
+      notes placeholders filled; "NIC JSON schema" claim removed. Rebuild from the original with
+      `uv run --no-project --python 3.12 --with python-pptx --with pillow python scripts/build_deck.py`
+      and add `--demo-url https://<owner>-munimai.hf.space` once deployed. Render check:
+      `.tmp/export-slides.ps1 -Deck <pptx> -OutDir .tmp/deck-v2` (PowerPoint COM).
 - [ ] 9. Final verification gate, PROGRESS.md, push, give the user the submission checklist.
 
 ## Things only the user can do
@@ -75,3 +81,5 @@ Last updated: 16 Dec 2026 (session 1, Claude Code, Opus 5.5).
 ## Session log
 
 - Session 1: baseline verified; CSP font fix; this handoff created.
+- Session 2: README for judges, deck v2 built and render-checked. Local server for checks runs on
+  port 8010 (a stale server holds 8000).
