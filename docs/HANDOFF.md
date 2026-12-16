@@ -82,4 +82,5 @@ Last updated: 16 Dec 2026 (session 1, Claude Code, Opus 5.5).
 
 - Session 1: baseline verified; CSP font fix; this handoff created.
 - Session 2: README for judges, deck v2 built and render-checked. Local server for checks runs on
-  port 8010 (a stale server holds 8000).
+  port 8010 (a stale server holds 8000). Full gate re-run at 12:10 IST: all green (see PROGRESS).
+  Still waiting on the user for push access and the two keys; item 9 is done except push/deploy.

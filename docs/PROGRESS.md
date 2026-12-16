@@ -47,5 +47,9 @@
 - [x] Judge landing redesign, humanised agent feed, chat autoscroll, CSP `font-src` fix
 - [x] Fixes: recon runs ordering (empty case table), login limiter counts failures only
 - [x] Playwright E2E (12 specs), `scripts/smoke.py`, GitHub Actions CI
+- [x] Judge README with screenshots; deck v2 (`docs/MunimAI_Tech4Bharat_2026_Final_v2.pptx`, 17 slides)
 - Verification: backend 95 passed (ruff, pyright clean); frontend 9 unit passed, tsc clean, build OK;
   E2E 12 passed against a month_end seed; smoke 6/6 passed.
+- Re-verified 16 Dec 12:10 IST after README/deck: same results, plus `ruff format --check` now clean
+  (two scripts were unformatted, which would have failed CI).
+- Pending (needs user): push access, `HF_TOKEN` + `LLM_API_KEY`, deploy, CI's first run.
