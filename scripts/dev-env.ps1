@@ -7,6 +7,7 @@ $env:PIP_CACHE_DIR = "$root\.caches\pip"
 $env:RUFF_CACHE_DIR = "$root\.caches\ruff"
 $env:PNPM_HOME = "$root\.caches\pnpm"
 $env:PNPM_STORE_DIR = "$root\.caches\pnpm-store"
+$env:npm_config_store_dir = "$root\.caches\pnpm-store"   # the variable pnpm actually reads
 $env:NPM_CONFIG_CACHE = "$root\.caches\npm"
 $env:TEMP = "$root\.tmp"
 $env:TMP = "$root\.tmp"

@@ -1,4 +1,7 @@
 packages:
   - "."
+# pnpm <= 10 reads onlyBuiltDependencies; pnpm 11+ reads allowBuilds. Keep both.
 onlyBuiltDependencies:
   - esbuild
+allowBuilds:
+  esbuild: true

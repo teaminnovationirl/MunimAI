@@ -28,22 +28,30 @@ RATE_LIMIT_MAX_ATTEMPTS = 5
 
 
 class _LoginRateLimiter:
-    """In-memory sliding window login rate limiter (5 attempts/min/IP)."""
+    """In-memory sliding window of FAILED logins (5 failures/min/IP).
+
+    Successful logins are not counted: a judging panel behind one venue IP must be able to use the
+    one-click demo login repeatedly. Brute force stays capped by failures per IP and per account.
+    """
 
     def __init__(self) -> None:
         self._lock = Lock()
         self._hits: dict[str, deque[datetime]] = {}
 
-    def check_and_record(self, client_ip: str, now: datetime) -> bool:
+    def _prune(self, client_ip: str, now: datetime) -> deque[datetime]:
         cutoff = now - RATE_LIMIT_WINDOW
+        q = self._hits.setdefault(client_ip, deque())
+        while q and q[0] <= cutoff:
+            q.popleft()
+        return q
+
+    def is_blocked(self, client_ip: str, now: datetime) -> bool:
         with self._lock:
-            q = self._hits.setdefault(client_ip, deque())
-            while q and q[0] <= cutoff:
-                q.popleft()
-            if len(q) >= RATE_LIMIT_MAX_ATTEMPTS:
-                return False
-            q.append(now)
-            return True
+            return len(self._prune(client_ip, now)) >= RATE_LIMIT_MAX_ATTEMPTS
+
+    def record_failure(self, client_ip: str, now: datetime) -> None:
+        with self._lock:
+            self._prune(client_ip, now).append(now)
 
     def reset(self) -> None:
         with self._lock:
@@ -71,7 +79,7 @@ def login_user(
 ) -> tuple[User, SessionModel, str]:
     """Authenticate an ADMIN or ACCOUNTANT user and create a session."""
     now = clock.heartbeat_now()
-    if not login_rate_limiter.check_and_record(client_ip, now):
+    if login_rate_limiter.is_blocked(client_ip, now):
         raise ProblemDetailError(
             status=status.HTTP_429_TOO_MANY_REQUESTS,
             title="Too many login attempts",
@@ -82,6 +90,7 @@ def login_user(
     clean_email = email.strip().lower()
     user = db.scalar(select(User).where(func.lower(User.email) == clean_email))
     if user is None or user.role not in ("ADMIN", "ACCOUNTANT") or not user.password_hash:
+        login_rate_limiter.record_failure(client_ip, now)
         raise ProblemDetailError(
             status=status.HTTP_401_UNAUTHORIZED,
             title="Invalid credentials",
@@ -104,6 +113,7 @@ def login_user(
             )
 
     if not verify_password(password, user.password_hash):
+        login_rate_limiter.record_failure(client_ip, now)
         user.failed_login_count += 1
         if user.failed_login_count >= MAX_FAILED_LOGINS:
             user.locked_until = now + LOCKOUT_DURATION

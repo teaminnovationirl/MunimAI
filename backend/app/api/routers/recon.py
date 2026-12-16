@@ -71,7 +71,13 @@ def list_recon_runs(
     stmt = select(ReconRun).where(ReconRun.business_id == biz.id)
     if period:
         stmt = stmt.where(ReconRun.period == period)
-    runs = db.scalars(stmt.order_by(ReconRun.as_of.desc()).limit(30)).all()
+    # as_of comes from the demo clock and repeats while it is frozen; created_at breaks the tie so
+    # the newest run (the one that owns the current items) is listed first.
+    runs = db.scalars(
+        stmt.order_by(ReconRun.as_of.desc(), ReconRun.created_at.desc(), ReconRun.id.desc()).limit(
+            30
+        )
+    ).all()
     return {
         "items": [
             {
