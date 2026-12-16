@@ -28,7 +28,7 @@ from app.domain.invoice_no import normalise_invoice_no
 from app.domain.periods import Period
 from app.domain.taxmath import compute_line_tax, determine_supply_type
 from app.integrations.gstn_client import GstnClient
-from app.jobs.worker import run_jobs_until_idle
+from app.jobs.worker import run_jobs_until_idle, timeline_replay_lock
 from app.services.approvals import decide_approval
 from app.services.audit import write_audit
 from app.services.media import sanitize_bill_upload
@@ -156,6 +156,20 @@ def apply_timeline_through(
     gstn_client: GstnClient | None = None,
 ) -> list[str]:
     """Advance demo autopilot chronologically up to ``target_dt`` (Section 16.1)."""
+    with timeline_replay_lock(session_factory):
+        return _apply_timeline_through_locked(
+            session_factory,
+            target_dt,
+            gstn_client=gstn_client,
+        )
+
+
+def _apply_timeline_through_locked(
+    session_factory: sessionmaker[Session],
+    target_dt: datetime,
+    *,
+    gstn_client: GstnClient | None = None,
+) -> list[str]:
     settings = get_settings()
     scenario = yaml.safe_load(
         settings.resolve_path("data/seeds/demo_scenario.yaml").read_text(encoding="utf-8")

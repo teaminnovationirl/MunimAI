@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import contextvars
 import threading
 import uuid
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from datetime import timedelta
 
 from sqlalchemy import select, text
+from sqlalchemy.engine import Connection, Engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.clock import clock
@@ -17,6 +21,55 @@ from app.jobs.queue import BACKOFF_SECONDS
 from app.jobs.scheduler import tick_scheduler
 
 logger = get_logger(__name__)
+
+_TIMELINE_LOCK_KEY = "munim:timeline_replay"
+_timeline_lock_depth: contextvars.ContextVar[int] = contextvars.ContextVar(
+    "_timeline_lock_depth", default=0
+)
+
+
+def _resolve_engine(target: Engine | Connection | sessionmaker[Session]) -> Engine:
+    if isinstance(target, Engine):
+        return target
+    if isinstance(target, Connection):
+        return target.engine
+    bound = target.kw.get("bind")
+    if isinstance(bound, Engine):
+        return bound
+    if isinstance(bound, Connection):
+        return bound.engine
+    with target() as db:
+        bind = db.get_bind()
+        return bind if isinstance(bind, Engine) else bind.engine
+
+
+@contextmanager
+def timeline_replay_lock(
+    target: Engine | Connection | sessionmaker[Session],
+) -> Iterator[None]:
+    """Serialize demo seeding/timeline replay against BackgroundWorker across threads & processes."""
+    depth = _timeline_lock_depth.get()
+    if depth > 0:
+        yield
+        return
+
+    engine = _resolve_engine(target)
+    token = _timeline_lock_depth.set(1)
+    try:
+        with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as lock_conn:
+            lock_conn.execute(
+                text("SELECT pg_advisory_lock(hashtext(:k))"),
+                {"k": _TIMELINE_LOCK_KEY},
+            )
+            try:
+                yield
+            finally:
+                lock_conn.execute(
+                    text("SELECT pg_advisory_unlock(hashtext(:k))"),
+                    {"k": _TIMELINE_LOCK_KEY},
+                )
+    finally:
+        _timeline_lock_depth.reset(token)
 
 
 def update_worker_heartbeat(session_factory: sessionmaker[Session]) -> None:
@@ -154,16 +207,41 @@ class BackgroundWorker:
         if self._thread is not None:
             self._thread.join(timeout=timeout_s)
 
+    def _try_with_shared_lock(self, fn: Callable[[], bool]) -> bool:
+        engine = _resolve_engine(self._session_factory)
+        with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as lock_conn:
+            acquired = bool(
+                lock_conn.execute(
+                    text("SELECT pg_try_advisory_lock_shared(hashtext(:k))"),
+                    {"k": _TIMELINE_LOCK_KEY},
+                ).scalar()
+            )
+            if not acquired:
+                return False
+            try:
+                return fn()
+            finally:
+                lock_conn.execute(
+                    text("SELECT pg_advisory_unlock_shared(hashtext(:k))"),
+                    {"k": _TIMELINE_LOCK_KEY},
+                )
+
+    def _run_tick_scheduler(self) -> bool:
+        with self._session_factory() as db:
+            tick_scheduler(db)
+            db.commit()
+        return True
+
     def _run_loop(self) -> None:
         while not self._stop.is_set():
             try:
                 update_worker_heartbeat(self._session_factory)
-                with self._session_factory() as db:
-                    tick_scheduler(db)
-                    db.commit()
-                while not self._stop.is_set() and process_one_job(self._session_factory):
-                    update_worker_heartbeat(self._session_factory)
-            except Exception as exc:  # noqa: BLE001 - worker loop logs tick errors instead of crashing thread  # noqa: BLE001 - worker persists job error/DEAD state and logs
+                if self._try_with_shared_lock(self._run_tick_scheduler):
+                    while not self._stop.is_set() and self._try_with_shared_lock(
+                        lambda: process_one_job(self._session_factory)
+                    ):
+                        update_worker_heartbeat(self._session_factory)
+            except Exception as exc:  # noqa: BLE001 - worker loop logs tick errors instead of crashing thread
                 logger.error("worker_tick_error", error=f"{type(exc).__name__}: {exc}")
             self._stop.wait(self._poll_s)
 
@@ -172,6 +250,7 @@ __all__ = [
     "BackgroundWorker",
     "process_one_job",
     "run_jobs_until_idle",
+    "timeline_replay_lock",
     "update_worker_heartbeat",
     "uuid",
 ]

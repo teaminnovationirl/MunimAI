@@ -34,6 +34,7 @@ from app.db.models.tenancy import (
 from app.db.models.workflow import Approval, EwayDraft, ReturnDraft
 from app.db.session import get_session_factory
 from app.integrations.gstn_client import GstnClient
+from app.jobs.worker import timeline_replay_lock
 from app.services.audit import write_audit
 
 STAGE_TARGET_TIMES = {
@@ -250,6 +251,16 @@ def seed_all(
         if existing_biz > 0:
             return {"status": "skipped_not_empty", "businesses": existing_biz}
 
+    with timeline_replay_lock(db.get_bind()):
+        return _seed_all_locked(db, stage=stage, gstn_client=gstn_client)
+
+
+def _seed_all_locked(
+    db: Session,
+    *,
+    stage: str,
+    gstn_client: GstnClient | None = None,
+) -> dict[str, Any]:
     settings = get_settings()
     seeds_dir = settings.resolve_path("data/seeds")
 

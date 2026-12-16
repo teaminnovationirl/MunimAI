@@ -356,7 +356,7 @@ def get_sim_threads(
                 select(AuditLog)
                 .where(AuditLog.business_id == biz_id)
                 .order_by(AuditLog.id.desc())
-                .limit(20)
+                .limit(40)
             ).all()
         )
 

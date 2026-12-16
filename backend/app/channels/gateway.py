@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import threading
 import uuid
+from datetime import datetime, timedelta
 from typing import Any
 
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -22,6 +24,17 @@ class ChannelGateway:
     def __init__(self) -> None:
         self._web_sim = WebSimChannel()
         self._whatsapp = WhatsAppCloudChannel()
+        self._ts_lock = threading.Lock()
+        self._last_created_at: datetime | None = None
+
+    def _next_created_at(self) -> datetime:
+        """Return strictly monotonic UTC timestamps so same-tx messages keep insertion order."""
+        with self._ts_lock:
+            now = clock.heartbeat_now()
+            if self._last_created_at is not None and now <= self._last_created_at:
+                now = self._last_created_at + timedelta(microseconds=1)
+            self._last_created_at = now
+            return now
 
     def ingest_inbound(
         self,
@@ -49,6 +62,7 @@ class ChannelGateway:
                 interactive_payload=msg.interactive_payload,
                 status="RECEIVED",
                 received_at=msg.received_at,
+                created_at=self._next_created_at(),
             )
             .on_conflict_do_nothing(index_elements=["channel", "provider_message_id"])
             .returning(InboundMessage.id)
@@ -102,6 +116,7 @@ class ChannelGateway:
             approval_id=approval_id,
             status="QUEUED",
             attempts=0,
+            created_at=self._next_created_at(),
         )
         db.add(row)
         db.flush()
