@@ -39,3 +39,13 @@
 - [x] `services/returns_gstr1.py` + `services/returns_gstr3b.py` + `agents/graphs/month_end.py` + `api/routers/{returns,audit}.py`
 - [x] Frontend (`RulesTab.tsx`, `ReturnsTab.tsx`, `AuditTab.tsx`, `RulesAdminPage.tsx`, `JudgeLandingPage.tsx`, Vitest UI tests)
 - [x] Full Section 15.2 `test_invariants.py` + Section 16 Golden Scenario `test_golden_scenario.py`
+
+## Phase 5: Submission Hardening (16 Dec 2026, Claude Code)
+- [x] Git repo, MIT licence, `.gitattributes`, secret scan; root `CLAUDE.md`, `docs/SUMMARY.md`, `docs/HANDOFF.md`
+- [x] Gemini live provider (`app/llm/providers/gemini.py`), `LLM_LIVE_PURPOSES`, `scripts/check_llm.py`
+- [x] Single-container `Dockerfile` (bundled Postgres) + `deploy/deploy_hf.py` for Hugging Face Spaces
+- [x] Judge landing redesign, humanised agent feed, chat autoscroll, CSP `font-src` fix
+- [x] Fixes: recon runs ordering (empty case table), login limiter counts failures only
+- [x] Playwright E2E (12 specs), `scripts/smoke.py`, GitHub Actions CI
+- Verification: backend 95 passed (ruff, pyright clean); frontend 9 unit passed, tsc clean, build OK;
+  E2E 12 passed against a month_end seed; smoke 6/6 passed.

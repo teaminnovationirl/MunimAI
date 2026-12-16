@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Mock mode end to end: CI never needs an API key (INV-11).
+  LLM_MODE: mock
+  SPEECH_PROVIDER: mock
+  CHANNELS_ENABLED: web_sim
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: munim
+          POSTGRES_PASSWORD: munim
+          POSTGRES_DB: munim_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U munim -d munim_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql+psycopg://munim:munim@localhost:5432/munim_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.12
+      - run: uv sync --frozen
+      - name: Lint and format
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Types (strict on app/domain)
+        run: uv run pyright
+      - name: Migrate test database
+        run: uv run alembic upgrade head
+      - name: Tests (unit, invariants INV-01..15, golden scenario)
+        run: uv run pytest -q --cov=app --cov-report=term
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm test
+      - run: pnpm build
+
+  e2e:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: munim
+          POSTGRES_PASSWORD: munim
+          POSTGRES_DB: munim
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U munim -d munim"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_ENV: dev
+      DEMO_MODE: "true"
+      DATABASE_URL: postgresql+psycopg://munim:munim@localhost:5432/munim
+      SECRET_KEY: ci-only-secret
+      SANDBOX_BASE_URL: http://127.0.0.1:8000/sandbox
+      SANDBOX_API_KEY: ci-sandbox-key
+      DEMO_ADMIN_TOKEN: ci-admin-token
+      DEMO_ACCOUNTANT_PASSWORD: demo-ca-pass
+      DEMO_ADMIN_PASSWORD: ci-admin-pass
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.12
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Build SPA
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile && pnpm build
+      - name: Start API, then seed month_end (seed jobs call the sandbox over HTTP)
+        working-directory: backend
+        run: |
+          uv sync --frozen --no-dev
+          uv run alembic upgrade head
+          nohup uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 > ../uvicorn.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+          uv run python -m scripts.seed --stage=month_end
+      - name: Smoke test
+        working-directory: backend
+        run: uv run python -m scripts.smoke --base-url http://127.0.0.1:8000
+      - name: Playwright E2E
+        working-directory: frontend
+        env:
+          E2E_BASE_URL: http://127.0.0.1:8000
+        run: pnpm exec playwright install --with-deps chromium && pnpm exec playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-artifacts
+          path: |
+            uvicorn.log
+            frontend/playwright-report
+            frontend/test-results

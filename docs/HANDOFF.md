@@ -52,9 +52,12 @@ Last updated: 16 Dec 2026 (session 1, Claude Code, Opus 5.5).
       Docker Desktop is not running locally, so the image is built by HF. Deploy needs `HF_TOKEN` in
       `.env`, then: `uv run --project backend --with huggingface_hub python deploy/deploy_hf.py`.
       Judges must use the `https://<owner>-munimai.hf.space` URL (the HF page iframe blocks cookies).
-- [ ] 4. UI polish (frontend-design): story-driven judge landing, humanised agent feed, chat autoscroll.
-- [ ] 5. E2E: Playwright specs in `frontend/e2e/` (golden flow) + `backend/scripts/smoke.py` for the live URL.
-- [ ] 6. GitHub Actions CI (backend with Postgres service, frontend lint/test/build).
+- [x] 4. UI polish: judge landing redesigned (tagline hero, Kannada P6 catch, golden ledger, one-click
+      deep links), agent feed humanised (`frontend/src/lib/agentFeed.ts` + 4 tests), chat autoscroll.
+- [x] 5. E2E: `frontend/e2e/*.spec.ts` (12 specs, all pass) and `backend/scripts/smoke.py` (passes).
+      Run: `$env:E2E_BASE_URL='http://127.0.0.1:8010'; $env:PW_CHANNEL='chrome'; pnpm exec playwright test`.
+      Found and fixed: recon run ordering (empty case table) and login limiter counting successes.
+- [x] 6. `.github/workflows/ci.yml` (backend + frontend + e2e jobs). Not yet run: needs the first push.
 - [ ] 7. README for judges (live link, screenshots, architecture, metrics, how to run, tests).
 - [ ] 8. PPT update with screenshots + measured numbers (new file in docs/).
 - [ ] 9. Final verification gate, PROGRESS.md, push, give the user the submission checklist.
@@ -64,6 +67,10 @@ Last updated: 16 Dec 2026 (session 1, Claude Code, Opus 5.5).
 - Put the Gemini key in `D:\munimai\.env` as `LLM_API_KEY=...` (never paste it in chat).
 - Create a Hugging Face write token and put it in `D:\munimai\.env` as `HF_TOKEN=...` (for deploy script).
 - Record the demo video (script: munim_PLAN.md Section 17.1) and fill the submission form.
+
+- Rules rows are seeded `verified=false`, so cement answers show "Unverified rule". A human should
+  read Notification 9/2025-CT(Rate) (cement 2523: 28% -> 18% from 22 Sep 2025) and flip the flag in
+  `data/seeds/hsn_rates.csv` / `rules_manifest.yaml`, then reseed. Do not flip it without reading.
 
 ## Session log
 
