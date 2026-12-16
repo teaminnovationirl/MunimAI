@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Rules 59 to 61 of CGST Rules, 2017: Outward supplies and return due dates.
+For monthly filers, GSTR-1 is due on the 11th day of the succeeding month, GSTR-2B is generated on the 14th day of the succeeding month, and GSTR-3B is due on the 20th day of the succeeding month.

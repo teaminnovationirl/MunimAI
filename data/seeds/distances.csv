@@ -1,0 +1,9 @@
+from_pin,to_pin,km,source
+580020,590001,100,demo-approx
+580020,580001,20,demo-approx
+580020,580025,8,demo-approx
+580020,582101,60,demo-approx
+580020,583201,160,demo-approx
+580020,416001,220,demo-approx
+580020,403001,175,demo-approx
+580020,560001,410,demo-approx

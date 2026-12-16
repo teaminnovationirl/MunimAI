@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Notification No. 12/2024-Central Tax effective 1 August 2024.
+The invoice value threshold for reporting inter-State supplies to unregistered persons in Table B2CL of GSTR-1 is reduced to Rs 1,00,000.

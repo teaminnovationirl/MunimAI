@@ -1,0 +1,83 @@
+# needs native review
+common:
+  not_registered: "यह नंबर MunimAI में पंजीकृत नहीं है। कृपया अपने अकाउंटेंट से जोड़ने को कहें।"
+  help: "किसी भी बिल की फोटो भेजें। दुकान से माल निकलने पर बताएं। कोई भी GST सवाल पूछें।"
+  cancelled: "रद्द किया गया। मदद के लिए कभी भी लिखें।"
+  credential_warning: "अपना GST पोर्टल पासवर्ड या OTP किसी के साथ साझा न करें, MunimAI के साथ भी नहीं।"
+  voice_not_understood: "वॉइस नोट समझ नहीं आया। कृपया फिर से भेजें या टाइप करें।"
+  voice_echo: "मैंने सुना: {transcript}"
+  unknown_menu: "मैं कैसे मदद करूं? विकल्प चुनें या बिल की फोटो भेजें।"
+  confirm_language: "क्या मैं आगे से {lang_name} में जवाब दूं?"
+  language_updated: "भाषा {lang_name} में बदल दी गई है।"
+  pending_list: "आपके पास {count} लंबित स्वीकृति(यां) हैं।"
+  no_pending: "अभी कोई लंबित स्वीकृति नहीं है।"
+  status_summary: "अवधि {period}: {purchases_count} खरीद बिल ({purchases_total}), {sales_count} बिक्री बिल ({sales_total}), {pending_approvals} लंबित स्वीकृति।"
+
+capture:
+  received: "मिल गया। आपका बिल पढ़ रहा हूँ।"
+  retake:
+    blurry: "फोटो धुंधली है। बिल को अच्छी रोशनी में समतल रखकर, फोन स्थिर पकड़ें और फिर भेजें।"
+    dark: "फोटो बहुत अंधेरी है। दिन की रोशनी में फिर से फोटो भेजें।"
+    overexposed: "फोटो में चमक बहुत अधिक है। बिना फ्लैश के फिर से भेजें।"
+    small: "फोटो बहुत छोटी है। पूरा बिल साफ दिखे ऐसे पास से फोटो भेजें।"
+  saved: "{party} का {direction} बिल: {total}, GST {tax}। सहेजा गया।"
+  saved_with_warning: "{party} का {direction} बिल: {total}, GST {tax}। सहेजा गया। चेतावनी: {warning}"
+  rate_warning: "HSN {hsn} पर {effective_from} से {expected_pct}% GST लागू है ({citation}), लेकिन इस बिल में {charged_pct}% लगा है। आप {excess} अधिक दे रहे हो सकते हैं। सही बिल मांगें।"
+  needs_review: "बिल सहेजा गया, लेकिन समस्या है: {problem}। आपके अकाउंटेंट जांच करेंगे।"
+  duplicate: "यह बिल फोटो पहले ही {date} को प्राप्त हो चुकी है।"
+  duplicate_question: "यह {date} को मिले बिल जैसा दिखता है। क्या यह नया बिल है या वही बिल?"
+  not_invoice: "यह GST टैक्स इनवॉइस नहीं लग रहा है ({doc_type})। अकाउंटेंट की जांच के लिए सहेजा गया।"
+  failed: "यह बिल अपने आप पढ़ा नहीं जा सका। आपके अकाउंटेंट जांच करेंगे।"
+  confirm_field: "कृपया {field} की पुष्टि करें: {value}?"
+  confirm_field_ask_value: "कृपया सही {field} टाइप करें, या साफ फोटो भेजें।"
+  suggest_dispatch: "क्या यह लॉरी से जा रहा है? {invoice_no} ({total}) के लिए ई-वे बिल तैयार कर सकता हूँ।"
+
+recon:
+  nudge_ready: "{count} आपूर्तिकर्ताओं ने {tax} GST क्रेडिट (ITC) के बिल अपलोड नहीं किए हैं। मैंने रिमाइंडर लिखे हैं। कृपया जांचकर स्वीकृत करें।"
+  resolved: "{supplier} ने बिल अपलोड कर दिया। {tax} क्रेडिट सुरक्षित है।"
+  missing_in_books_ask: "{supplier} ने इनवॉइस {invoice_no} ({total}) अपलोड किया है। क्या आपने खरीदा था? बिल की फोटो भेजें।"
+
+nudge:
+  template:
+    NOT_YET_UPLOADED: "नमस्ते {supplier_name}। यह {owner_business} (GSTIN {owner_gstin}) है। इनवॉइस {invoice_list} अभी हमारे GST रिकॉर्ड में नहीं दिख रहा है। कृपया {deadline} तक GSTR-1 या IFF में अपलोड करें ताकि हम क्रेडिट ले सकें। धन्यवाद।"
+    VALUE_MISMATCH: "नमस्ते {supplier_name}। यह {owner_business} (GSTIN {owner_gstin}) है। इनवॉइस {invoice_list} के मूल्य में अंतर है। कृपया {deadline} तक GSTR-1 या IFF में सुधार करें। धन्यवाद।"
+    TAX_HEAD_MISMATCH: "नमस्ते {supplier_name}। यह {owner_business} (GSTIN {owner_gstin}) है। इनवॉइस {invoice_list} में गलत GST प्रकार (IGST/CGST-SGST) है। कृपया {deadline} तक क्रेडिट नोट और नया इनवॉइस दें। धन्यवाद।"
+    GSTIN_MISMATCH: "नमस्ते {supplier_name}। यह {owner_business} (GSTIN {owner_gstin}) है। इनवॉइस {invoice_list} में GSTIN गलत है। कृपया {deadline} तक हमारे GSTIN {owner_gstin} के लिए सुधार करें। धन्यवाद।"
+
+eway:
+  not_required: "ई-वे बिल आवश्यक नहीं: मूल्य {value} सीमा {threshold} से अधिक नहीं है ({citation})।"
+  ask_missing_slot: "ई-वे बिल बनाने के लिए कृपया {slot} बताएं।"
+  pick_invoice: "यह माल किस इनवॉइस के लिए जा रहा है?"
+  validation_error: "ई-वे बिल अभी तैयार नहीं हो सकता: {error}। कृपया सही जानकारी भेजें।"
+  ready: "{customer} को {invoice_no} का ई-वे बिल। मूल्य {value}। वाहन {vehicle}। दूरी {km} km। वैधता {valid_upto} तक।"
+  approval_request: "{customer} को {invoice_no} का ई-वे बिल। मूल्य {value}। वाहन {vehicle}। दूरी {km} km। वैधता {valid_upto} तक। सैंडबॉक्स में बनाएं?"
+  generated: "SANDBOX ई-वे बिल {ewb_no} ({invoice_no}) बन गया। वाहन {vehicle}। वैधता {valid_upto} तक।"
+  transporter_notice: "{business} से डिस्पैच सूचना: इनवॉइस {invoice_no}, SANDBOX ई-वे बिल {ewb_no}, वाहन {vehicle}, गंतव्य {destination}, वैधता {valid_upto}। अप्रूवल ID: {approval_id}।"
+  expiry_soon: "रिमाइंडर: {invoice_no} के लिए SANDBOX ई-वे बिल {ewb_no} {valid_upto} पर समाप्त होगा। पहुंचने पर Delivered दबाएं।"
+  delivered: "{invoice_no} (EWB {ewb_no}) को डिलीवर के रूप में चिह्नित किया गया।"
+
+rules:
+  ask_prompt: "कृपया अपना GST सवाल टाइप करें (जैसे: 'GST क्या है?', 'सीमेंट पर GST दर', 'क्या मैं ITC क्लेम कर सकता हूँ?', या 'ई-वे बिल सीमा क्या है?')।"
+  no_source: "मेरे पास इसका आधिकारिक स्रोत नहीं है। मैंने आपका प्रश्न अकाउंटेंट को भेज दिया है।"
+  unverified_suffix: " (असत्यापित नियम — कृपया अपने अकाउंटेंट से पुष्टि करें।)"
+  escalated: "प्रश्न समीक्षा के लिए अकाउंटेंट को भेजा गया।"
+
+month:
+  summary: "{month} सारांश: {purchases_count} खरीद बिल {purchases}, बिक्री {sales}। उपयोग किया गया GST क्रेडिट {itc}। {due} तक देय कर {cash}। जोखिम में क्रेडिट {at_risk}। {pending_note}"
+
+btn:
+  approve: "स्वीकृत करें"
+  edit: "बदलें"
+  reject: "अस्वीकार"
+  "yes": "हाँ"
+  "no": "नहीं"
+  prepare: "तैयार करें"
+  generate: "सैंडबॉक्स में बनाएं"
+  cancel: "रद्द करें"
+  delivered: "पहुंच गया"
+  send_bill: "बिल भेजें"
+  dispatch_goods: "माल भेजें"
+  ask_gst: "GST सवाल पूछें"
+  new_bill: "नया बिल"
+  same_bill: "वही बिल"
+  switch_lang: "भाषा बदलें"

@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+E-Way Bill Portal Advisory on PIN-to-PIN distance calculation.
+The portal auto-calculates PIN-to-PIN distance and permits user modification up to plus 10 percent of the auto-calculated distance, and up to 100 km when origin and destination PIN codes are the same.

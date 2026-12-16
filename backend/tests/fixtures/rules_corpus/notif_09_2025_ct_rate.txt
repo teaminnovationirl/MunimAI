@@ -1,0 +1,5 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Notification No. 09/2025-Central Tax (Rate) dated 17 September 2025, effective 22 September 2025.
+From 22 September 2025, Portland cement and other hydraulic cements under HSN 2523 are taxable at 18 percent total GST (9% CGST + 9% SGST).
+Goods under HSN 7214, 7217, 3209, 3917, 7307, and 8536 carry 18 percent total GST.

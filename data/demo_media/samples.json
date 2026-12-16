@@ -1,0 +1,68 @@
+[
+  {
+    "id": "P1",
+    "filename": "P1.jpg",
+    "label": "P1 (Malaprabha Cement Distributors (Demo))",
+    "sha256": "bca06a6c04200a7a2e3f469c5c177a450163bf104b71dc51f28a8751f32a282c"
+  },
+  {
+    "id": "P2",
+    "filename": "P2.jpg",
+    "label": "P2 (Tungabhadra Steel (Demo))",
+    "sha256": "a48b20e8c18978d8e8a17dda38fdc7d88ea1a649e2667c03fd76b3e06fbeafde"
+  },
+  {
+    "id": "P3",
+    "filename": "P3.jpg",
+    "label": "P3 (Deccan Paints Depot (Demo))",
+    "sha256": "d750140af7577af5d0398edbe207285d77721b6ee3298bbce0ae300a1cd465af"
+  },
+  {
+    "id": "P4",
+    "filename": "P4.jpg",
+    "label": "P4 (Konkan Pipes and Fittings (Demo))",
+    "sha256": "22ec8d8b4cb0dad2ab3974473ba16cbacdb64fe1c6928a186b5fde50de8e9f7e"
+  },
+  {
+    "id": "P5",
+    "filename": "P5.jpg",
+    "label": "P5 (Gadag Hardware Wholesale (Demo))",
+    "sha256": "cee9eed3c605357f96e39ce761001d490290d17311d1a07e8c704e48b84f8b33"
+  },
+  {
+    "id": "P6",
+    "filename": "P6.jpg",
+    "label": "P6 (Malaprabha Cement Distributors (Demo))",
+    "sha256": "d7dd9c6204ad49e581578199a27d93ed6b0188c0484934251c2cff99601d17fe"
+  },
+  {
+    "id": "P7_0",
+    "filename": "P7_blur_heavy.jpg",
+    "label": "P7 (Shree Ganesh Electricals (Demo) - blur_heavy)",
+    "sha256": "ec15d86cbebca414eb4fb2bb9bd0c6f41f46df76b89353943373b492554c9d80"
+  },
+  {
+    "id": "P7_1",
+    "filename": "P7_clean.jpg",
+    "label": "P7 (Shree Ganesh Electricals (Demo) - clean)",
+    "sha256": "fb76899042ac28b7d51b75fc91a71d72a0beacecaac1132b2782e327037cb836"
+  },
+  {
+    "id": "S1",
+    "filename": "S1.jpg",
+    "label": "S1 (Sale to Navanagar Builders (Demo))",
+    "sha256": "235665e8a8a2d57a911e73eefff59489f7c0d38973f29d9a1a428f248d3ad88c"
+  },
+  {
+    "id": "S2",
+    "filename": "S2.jpg",
+    "label": "S2 (Sale to Sahyadri Constructions (Demo))",
+    "sha256": "a787447d02130aa899d5c30094900d9d4e975d82c0a5d4ad30a5fd48af603050"
+  },
+  {
+    "id": "S4",
+    "filename": "S4.jpg",
+    "label": "S4 (Sale to Panaji Interiors (Demo))",
+    "sha256": "a3fe1c327f72be60ff3098b5bfdbab930aa651aa900c48f526347c1641d5ab52"
+  }
+]

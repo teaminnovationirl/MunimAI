@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+QRMP Scheme Notifications 81/2020 and 84/2020-Central Tax.
+For QRMP taxpayers in Group A States including Karnataka (state code 29), GSTR-3B for a quarter is due on the 22nd day of the month succeeding the quarter.

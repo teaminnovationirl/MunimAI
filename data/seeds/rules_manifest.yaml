@@ -1,0 +1,262 @@
+# Rules corpus manifest (munim_PLAN.md Appendix A)
+# Real PDFs belong in data/rules_corpus/; in P0 mock/fixture mode, verified=false rows start unverified
+# until reviewed against official CBIC/GSTN texts unless verified in test fixture manifests.
+- doc_key: CGST-ACT-S16
+  doc_type: ACT_SECTION
+  number: "Section 16, CGST Act 2017"
+  title: "Eligibility and conditions for taking input tax credit"
+  issued_on: "2017-04-12"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_act_s16.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify text including sub-section (2)(aa) and (4) deadline 30 Nov"
+
+- doc_key: CGST-ACT-S36
+  doc_type: ACT_SECTION
+  number: "Section 36, CGST Act 2017"
+  title: "Period of retention of accounts"
+  issued_on: "2017-04-12"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_act_s36.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Retention 72 months from due date of annual return"
+
+- doc_key: CGST-ACT-S49
+  doc_type: ACT_SECTION
+  number: "Section 49, CGST Act 2017"
+  title: "Payment of tax, interest, penalty and other amounts"
+  issued_on: "2017-04-12"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_act_s49.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify ITC utilization order"
+
+- doc_key: IGST-ACT-S7-S8
+  doc_type: ACT_SECTION
+  number: "Sections 7 & 8, IGST Act 2017"
+  title: "Inter-State and Intra-State supply"
+  issued_on: "2017-04-12"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/igst_act_s7_s8.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify supplier location vs place of supply"
+
+- doc_key: CGST-RULES-R36
+  doc_type: RULE
+  number: "Rule 36, CGST Rules 2017"
+  title: "Documentary requirements and conditions for claiming input tax credit"
+  issued_on: "2017-06-19"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_rules_r36.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify Rule 36(4) GSTR-2B reflection condition"
+
+- doc_key: CGST-RULES-R46
+  doc_type: RULE
+  number: "Rule 46, CGST Rules 2017"
+  title: "Tax invoice particulars"
+  issued_on: "2017-06-19"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_rules_r46.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify 16-character serial number and mandatory particulars"
+
+- doc_key: CGST-RULES-R59-R61
+  doc_type: RULE
+  number: "Rules 59-61, CGST Rules 2017"
+  title: "Form and manner of furnishing outward supplies and returns"
+  issued_on: "2017-06-19"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_rules_r59_r61.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify 11th, 14th, 20th dates"
+
+- doc_key: CGST-RULES-R88A
+  doc_type: RULE
+  number: "Rule 88A, CGST Rules 2017"
+  title: "Order of utilization of input tax credit"
+  issued_on: "2019-03-29"
+  effective_from: "2019-03-29"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_rules_r88a.txt"
+  verified: false
+  verified_by: null
+  verification_note: "IGST credit exhausted first against IGST then CGST/SGST"
+
+- doc_key: CGST-RULES-R138
+  doc_type: RULE
+  number: "Rule 138, CGST Rules 2017"
+  title: "Information to be furnished prior to commencement of movement of goods (E-way bill)"
+  issued_on: "2017-06-19"
+  effective_from: "2018-04-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_rules_r138.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Threshold Rs 50,000 and sub-rule (10) validity"
+
+- doc_key: NOTIF-CT-RATE-01-2017
+  doc_type: NOTIFICATION
+  number: "01/2017-Central Tax (Rate)"
+  title: "CGST rate schedules for goods (cement HSN 2523 at 28% total GST)"
+  issued_on: "2017-06-28"
+  effective_from: "2017-07-01"
+  effective_to: "2025-09-21"
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/notif_01_2017_ct_rate.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Confirm cement 2523 schedule entry"
+
+- doc_key: NOTIF-CT-RATE-09-2025
+  doc_type: NOTIFICATION
+  number: "09/2025-Central Tax (Rate)"
+  title: "Rate schedules for goods (effective 22 Sep 2025; cement HSN 2523 at 18% total GST)"
+  issued_on: "2025-09-17"
+  effective_from: "2025-09-22"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/notif_09_2025_ct_rate.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Check Schedule entries for 2523, 7214, 7217, 3209, 3917, 7307, 8536"
+
+- doc_key: NOTIF-EWB-VALIDITY-2021
+  doc_type: NOTIFICATION
+  number: "94/2020-Central Tax"
+  title: "E-way bill validity 200 km per day from 1 Jan 2021"
+  issued_on: "2020-12-22"
+  effective_from: "2021-01-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/notif_ewb_validity_2021.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify Rule 138(10) amendment"
+
+- doc_key: KA-EWB-INTRA
+  doc_type: STATE_NOTIFICATION
+  number: "Karnataka Intra-State EWB Notification"
+  title: "Karnataka intra-state e-way bill consignment value threshold Rs 50,000"
+  issued_on: "2018-04-01"
+  effective_from: "2018-04-01"
+  effective_to: null
+  source_url: "https://gst.kar.nic.in/"
+  file: "tests/fixtures/rules_corpus/ka_ewb_intra.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify Karnataka CTD notification"
+
+- doc_key: GSTN-ADV-EWB-180D
+  doc_type: ADVISORY
+  number: "EWB Portal Advisory (180-day doc age)"
+  title: "E-way bill restriction for documents older than 180 days"
+  issued_on: "2024-12-17"
+  effective_from: "2025-01-01"
+  effective_to: null
+  source_url: "https://docs.ewaybillgst.gov.in/"
+  file: "tests/fixtures/rules_corpus/gstn_adv_ewb_180d.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify effective 1 Jan 2025"
+
+- doc_key: GSTN-ADV-EWB-DISTANCE
+  doc_type: ADVISORY
+  number: "EWB Portal Advisory (PIN-to-PIN distance)"
+  title: "Auto-calculation of PIN-to-PIN distance, 10% tolerance, and same-PIN limit"
+  issued_on: "2020-01-01"
+  effective_from: "2020-01-01"
+  effective_to: null
+  source_url: "https://docs.ewaybillgst.gov.in/"
+  file: "tests/fixtures/rules_corpus/gstn_adv_ewb_distance.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify 10% allowance and 100 km same-PIN limit"
+
+- doc_key: GSTN-ADV-IMS
+  doc_type: ADVISORY
+  number: "GSTN Advisory on IMS and GSTR-2B"
+  title: "Invoice Management System (IMS) and GSTR-2B generation on 14th"
+  issued_on: "2024-09-03"
+  effective_from: "2021-01-01"
+  effective_to: null
+  source_url: "https://www.gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/gstn_adv_ims.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Verify deemed acceptance and 14th generation"
+
+- doc_key: NOTIF-B2CL-LIMIT
+  doc_type: NOTIFICATION
+  number: "12/2024-Central Tax"
+  title: "B2CL inter-state invoice threshold lowered to Rs 1,00,000"
+  issued_on: "2024-07-10"
+  effective_from: "2024-08-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/notif_b2cl_limit.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Effective 1 Aug 2024"
+
+- doc_key: QRMP-NOTIFS
+  doc_type: NOTIFICATION
+  number: "81/2020-Central Tax & 84/2020-Central Tax"
+  title: "QRMP scheme IFF and due dates (22nd/24th)"
+  issued_on: "2020-11-10"
+  effective_from: "2021-01-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/qrmp_notifs.txt"
+  verified: false
+  verified_by: null
+  verification_note: "Karnataka Group A 22nd"
+
+- doc_key: POLICY-MUNIMAI
+  doc_type: POLICY
+  number: "MunimAI Internal Policy v1"
+  title: "MunimAI reconciliation tolerances, nudge timing, and default ITC policies"
+  issued_on: "2026-11-01"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: null
+  file: "tests/fixtures/rules_corpus/policy_munimai.txt"
+  verified: true
+  verified_by: "MunimAI Engineering"
+  verification_note: "Application policy defaults"
+
+- doc_key: GST-OVERVIEW
+  doc_type: ADVISORY
+  number: "GST Overview FAQ"
+  title: "Goods and Services Tax (GST) framework overview: CGST, SGST, and IGST"
+  issued_on: "2017-07-01"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/gst_overview.txt"
+  verified: true
+  verified_by: "MunimAI Engineering"
+  verification_note: "Overview definition for chat Q&A"

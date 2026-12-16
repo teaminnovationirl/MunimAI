@@ -1,0 +1,5 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Section 16 of CGST Act, 2017: Eligibility and conditions for taking input tax credit.
+A registered person cannot claim input tax credit unless the tax invoice or debit note has been furnished by the supplier in GSTR-1 or IFF and the details of such invoice have been communicated to the recipient in GSTR-2B.
+Input tax credit cannot be taken after the 30th day of November following the end of the financial year to which such invoice pertains or furnishing of the relevant annual return, whichever is earlier.

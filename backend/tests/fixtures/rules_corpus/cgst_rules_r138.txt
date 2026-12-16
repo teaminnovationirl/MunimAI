@@ -1,0 +1,5 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Rule 138 of CGST Rules, 2017: E-way bill requirement and validity.
+Every registered person who causes movement of goods of consignment value exceeding fifty thousand rupees shall furnish information in Part A and Part B of Form GST EWB-01 before commencement of movement.
+Under Rule 138(10), an e-way bill is valid for one day for distance up to 200 km, and one additional day for every 200 km or part thereof thereafter, expiring at midnight of the validity day.

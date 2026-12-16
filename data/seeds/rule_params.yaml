@@ -1,0 +1,17 @@
+- {key: eway.threshold_paise, scope: INTER, value: 5000000, effective_from: "2018-04-01", doc_key: CGST-RULES-R138, verified: false}
+- {key: eway.threshold_paise, scope: "INTRA:29", value: 5000000, effective_from: "2018-04-01", doc_key: KA-EWB-INTRA, verified: false}
+- {key: eway.km_per_day.normal, scope: ALL, value: 100, effective_from: "2018-04-01", effective_to: "2020-12-31", doc_key: CGST-RULES-R138, verified: false}
+- {key: eway.km_per_day.normal, scope: ALL, value: 200, effective_from: "2021-01-01", doc_key: NOTIF-EWB-VALIDITY-2021, verified: false}
+- {key: eway.km_per_day.odc, scope: ALL, value: 20, effective_from: "2019-06-28", doc_key: CGST-RULES-R138, verified: false}
+- {key: eway.distance_tolerance_pct, scope: ALL, value: 10, effective_from: "2020-01-01", doc_key: GSTN-ADV-EWB-DISTANCE, verified: false}
+- {key: eway.same_pin_max_km, scope: ALL, value: 100, effective_from: "2020-01-01", doc_key: GSTN-ADV-EWB-DISTANCE, verified: false}
+- {key: eway.doc_max_age_days, scope: ALL, value: 180, effective_from: "2025-01-01", doc_key: GSTN-ADV-EWB-180D, verified: false}
+- {key: returns.gstr1.monthly_due_day, scope: ALL, value: 11, effective_from: "2021-01-01", doc_key: CGST-RULES-R59-R61, verified: false}
+- {key: returns.gstr3b.monthly_due_day, scope: ALL, value: 20, effective_from: "2017-07-01", doc_key: CGST-RULES-R59-R61, verified: false}
+- {key: returns.gstr3b.qrmp_due_day, scope: "STATE:29", value: 22, effective_from: "2021-01-01", doc_key: QRMP-NOTIFS, verified: false}
+- {key: returns.gstr2b.generation_day, scope: ALL, value: 14, effective_from: "2021-01-01", doc_key: GSTN-ADV-IMS, verified: false}
+- {key: invoice.number_max_len, scope: ALL, value: 16, effective_from: "2017-07-01", doc_key: CGST-RULES-R46, verified: false}
+- {key: itc.claim_deadline, scope: ALL, value: {month: 11, day: 30, fy_offset: 1}, effective_from: "2022-10-01", doc_key: CGST-ACT-S16, verified: false}
+- {key: gstr1.b2cl_limit_paise, scope: ALL, value: 10000000, effective_from: "2024-08-01", doc_key: NOTIF-B2CL-LIMIT, verified: false}
+- {key: recon.amount_tolerance_paise, scope: ALL, value: 100, effective_from: "2017-07-01", doc_key: POLICY-MUNIMAI, is_policy: true, verified: true}
+- {key: recon.nudge_days_before_supplier_due, scope: ALL, value: 3, effective_from: "2017-07-01", doc_key: POLICY-MUNIMAI, is_policy: true, verified: true}

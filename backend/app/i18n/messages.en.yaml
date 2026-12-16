@@ -1,0 +1,82 @@
+common:
+  not_registered: "This number is not registered with MunimAI. Please ask your accountant to add you."
+  help: "Send me a photo of any bill. Tell me when goods leave your shop. Ask me any GST question."
+  cancelled: "Cancelled. Tell me whenever you need help."
+  credential_warning: "Never share your GST portal password or OTP with anyone, including MunimAI."
+  voice_not_understood: "Could not understand that voice note. Please try again or type your message."
+  voice_echo: "I heard: {transcript}"
+  unknown_menu: "How can I help? Choose an option or send a bill photo."
+  confirm_language: "Would you like me to reply in {lang_name} from now on?"
+  language_updated: "Language updated to {lang_name}."
+  pending_list: "You have {count} pending approval(s)."
+  no_pending: "You have no pending approvals right now."
+  status_summary: "Current period {period}: {purchases_count} purchase bills ({purchases_total}), {sales_count} sales bills ({sales_total}), {pending_approvals} pending approval(s)."
+
+capture:
+  received: "Got it. Reading your bill."
+  retake:
+    blurry: "The photo is blurry. Keep the bill flat in good light, hold the phone steady and send it again."
+    dark: "The photo is too dark. Move to bright daylight and send the bill photo again."
+    overexposed: "The photo has too much glare. Avoid direct flash or reflections and send it again."
+    small: "The photo resolution is too small. Hold the phone closer so the whole bill is clear and readable."
+  saved: "{direction} bill from {party}: {total}, GST {tax}. Saved."
+  saved_with_warning: "{direction} bill from {party}: {total}, GST {tax}. Saved. Warning: {warning}"
+  rate_warning: "HSN {hsn} is {expected_pct}% GST since {effective_from} ({citation}), but this bill charges {charged_pct}%. You may be paying {excess} extra. Ask the supplier for a corrected bill."
+  needs_review: "I saved this bill, but there is a problem: {problem}. Your accountant will check it."
+  duplicate: "This bill photo was already received on {date}."
+  duplicate_question: "This looks similar to a bill received on {date}. Is it a new bill or the same bill?"
+  not_invoice: "This document does not appear to be a GST tax invoice ({doc_type}). Saved for your accountant."
+  failed: "I could not read this bill automatically. Your accountant will check it."
+  confirm_field: "Please confirm {field}: {value}?"
+  confirm_field_ask_value: "Please type the correct {field}, or send a clearer photo."
+  suggest_dispatch: "Is this going by lorry? I can prepare the e-way bill for {invoice_no} ({total})."
+
+recon:
+  nudge_ready: "{count} supplier(s) have not uploaded bills with {tax} of GST credit (ITC). I have written reminders. Please check and approve each one."
+  resolved: "{supplier} uploaded the bill. {tax} credit is safe."
+  missing_in_books_ask: "Supplier {supplier} uploaded invoice {invoice_no} ({total}). Did you buy this? Please send the bill photo."
+
+nudge:
+  template:
+    NOT_YET_UPLOADED: "Namaste {supplier_name}. This is {owner_business} (GSTIN {owner_gstin}). Invoice {invoice_list} is not yet visible in our GST records. Kindly upload it in your GSTR-1 or IFF by {deadline} so we can claim the credit. Thank you."
+    VALUE_MISMATCH: "Namaste {supplier_name}. This is {owner_business} (GSTIN {owner_gstin}). Invoice {invoice_list} shows a value difference in GST records. Kindly review and amend in GSTR-1 or IFF by {deadline}. Thank you."
+    TAX_HEAD_MISMATCH: "Namaste {supplier_name}. This is {owner_business} (GSTIN {owner_gstin}). Invoice {invoice_list} shows wrong GST tax type (IGST vs CGST/SGST). Kindly issue a credit note and fresh invoice by {deadline}. Thank you."
+    GSTIN_MISMATCH: "Namaste {supplier_name}. This is {owner_business} (GSTIN {owner_gstin}). Invoice {invoice_list} has a GSTIN mismatch. Kindly verify our GSTIN {owner_gstin} and amend by {deadline}. Thank you."
+
+eway:
+  not_required: "No e-way bill needed: value {value} is not above {threshold} ({citation})."
+  ask_missing_slot: "To prepare the e-way bill, please tell me the {slot}."
+  pick_invoice: "Which invoice is this dispatch for?"
+  validation_error: "Cannot prepare e-way bill yet: {error}. Please reply with the corrected value."
+  ready: "E-way bill for {invoice_no} to {customer}. Value {value}. Vehicle {vehicle}. Distance {km} km. Valid till {valid_upto}."
+  approval_request: "E-way bill for {invoice_no} to {customer}. Value {value}. Vehicle {vehicle}. Distance {km} km. Valid till {valid_upto}. Approve sandbox generation?"
+  generated: "SANDBOX E-Way Bill {ewb_no} generated for {invoice_no}. Vehicle {vehicle}. Valid till {valid_upto}."
+  transporter_notice: "Dispatch notice from {business}: Invoice {invoice_no}, SANDBOX E-Way Bill {ewb_no}, Vehicle {vehicle}, Destination {destination}, Valid till {valid_upto}. Approval ID: {approval_id}."
+  expiry_soon: "Reminder: SANDBOX E-Way Bill {ewb_no} for {invoice_no} expires at {valid_upto}. Mark delivered when done."
+  delivered: "Marked {invoice_no} (EWB {ewb_no}) as delivered."
+
+rules:
+  ask_prompt: "Please type your GST question (for example: 'What is GST?', 'GST rate on cement', 'Can I claim ITC?', or 'Do I need an e-way bill?')."
+  no_source: "I do not have an official source for this. I have sent your question to your accountant."
+  unverified_suffix: " (Unverified rule — please confirm with your accountant.)"
+  escalated: "Question forwarded to your accountant for review."
+
+month:
+  summary: "{month} summary: {purchases_count} purchase bills worth {purchases}, sales {sales}. GST credit used {itc}. Tax to pay {cash} by {due}. Credit at risk {at_risk}. {pending_note}"
+
+btn:
+  approve: "Approve"
+  edit: "Edit"
+  reject: "Reject"
+  "yes": "Yes"
+  "no": "No"
+  prepare: "Prepare"
+  generate: "Generate in sandbox"
+  cancel: "Cancel"
+  delivered: "Delivered"
+  send_bill: "Send a bill"
+  dispatch_goods: "Dispatch goods"
+  ask_gst: "Ask a GST question"
+  new_bill: "New bill"
+  same_bill: "Same bill"
+  switch_lang: "Switch language"

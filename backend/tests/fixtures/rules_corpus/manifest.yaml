@@ -1,0 +1,91 @@
+# Fixture manifest for automated unit and golden tests (verified=true on synthetic test fixtures)
+- doc_key: CGST-ACT-S16
+  doc_type: ACT_SECTION
+  number: "Section 16, CGST Act 2017"
+  title: "Eligibility and conditions for taking input tax credit"
+  issued_on: "2017-04-12"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_act_s16.txt"
+  verified: true
+  verified_by: "Fixture Test"
+  verification_note: "Synthetic test fixture"
+
+- doc_key: CGST-RULES-R36
+  doc_type: RULE
+  number: "Rule 36, CGST Rules 2017"
+  title: "Documentary requirements and conditions for claiming input tax credit"
+  issued_on: "2017-06-19"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_rules_r36.txt"
+  verified: true
+  verified_by: "Fixture Test"
+  verification_note: "Synthetic test fixture"
+
+- doc_key: CGST-RULES-R138
+  doc_type: RULE
+  number: "Rule 138, CGST Rules 2017"
+  title: "Information to be furnished prior to commencement of movement of goods (E-way bill)"
+  issued_on: "2017-06-19"
+  effective_from: "2018-04-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/cgst_rules_r138.txt"
+  verified: true
+  verified_by: "Fixture Test"
+  verification_note: "Synthetic test fixture"
+
+- doc_key: NOTIF-CT-RATE-01-2017
+  doc_type: NOTIFICATION
+  number: "01/2017-Central Tax (Rate)"
+  title: "CGST rate schedules for goods (cement HSN 2523 at 28%)"
+  issued_on: "2017-06-28"
+  effective_from: "2017-07-01"
+  effective_to: "2025-09-21"
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/notif_01_2017_ct_rate.txt"
+  verified: true
+  verified_by: "Fixture Test"
+  verification_note: "Synthetic test fixture"
+
+- doc_key: NOTIF-CT-RATE-09-2025
+  doc_type: NOTIFICATION
+  number: "09/2025-Central Tax (Rate)"
+  title: "Rate schedules for goods (effective 22 Sep 2025; cement HSN 2523 at 18%)"
+  issued_on: "2025-09-17"
+  effective_from: "2025-09-22"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/notif_09_2025_ct_rate.txt"
+  verified: true
+  verified_by: "Fixture Test"
+  verification_note: "Synthetic test fixture"
+
+- doc_key: KA-EWB-INTRA
+  doc_type: STATE_NOTIFICATION
+  number: "Karnataka Intra-State EWB Notification"
+  title: "Karnataka intra-state e-way bill consignment value threshold Rs 50,000"
+  issued_on: "2018-04-01"
+  effective_from: "2018-04-01"
+  effective_to: null
+  source_url: "https://gst.kar.nic.in/"
+  file: "tests/fixtures/rules_corpus/ka_ewb_intra.txt"
+  verified: true
+  verified_by: "Fixture Test"
+  verification_note: "Synthetic test fixture"
+
+- doc_key: GST-OVERVIEW
+  doc_type: ADVISORY
+  number: "GST Overview FAQ"
+  title: "Goods and Services Tax (GST) framework overview: CGST, SGST, and IGST"
+  issued_on: "2017-07-01"
+  effective_from: "2017-07-01"
+  effective_to: null
+  source_url: "https://cbic-gst.gov.in/"
+  file: "tests/fixtures/rules_corpus/gst_overview.txt"
+  verified: true
+  verified_by: "Fixture Test"
+  verification_note: "Synthetic test fixture"

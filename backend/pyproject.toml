@@ -1,0 +1,80 @@
+[project]
+name = "munimai-backend"
+version = "0.1.0"
+description = "MunimAI: Agentic GST, ITC and E-Way Bill Copilot backend"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.14.0",
+    "argon2-cffi>=23.1.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "imagehash>=4.3.1",
+    "itsdangerous>=2.2.0",
+    "langgraph>=0.2.50",
+    "langgraph-checkpoint-postgres>=2.0.0",
+    "opencv-python-headless>=4.10.0",
+    "pillow>=11.0.0",
+    "psycopg[binary,pool]>=3.2.0",
+    "psycopg-pool>=3.2.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "pypdfium2>=4.30.0",
+    "python-multipart>=0.0.17",
+    "pyyaml>=6.0.2",
+    "rapidfuzz>=3.10.0",
+    "sqlalchemy>=2.0.36",
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.119.0",
+    "pyright>=1.1.389",
+    "pytest>=8.3.3",
+    "pytest-cov>=6.0.0",
+    "respx>=0.21.1",
+    "ruff>=0.8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["app", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "E722", "BLE001", "S110"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "scripts"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["BLE001"]
+"migrations/**" = ["E402", "I001"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+include = ["app", "scripts"]
+exclude = ["migrations", ".venv"]
+strict = ["app/domain"]
+reportMissingTypeStubs = false
+reportUnknownVariableType = false
+reportUnknownMemberType = false
+reportUnknownArgumentType = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["tests/*", "migrations/*"]

@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Karnataka Intra-State E-way Bill Notification (State Code 29).
+For intra-state movement of goods within Karnataka, an e-way bill is mandatory when the consignment value exceeds fifty thousand rupees (Rs 50,000).

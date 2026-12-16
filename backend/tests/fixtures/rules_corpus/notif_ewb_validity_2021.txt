@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Notification No. 94/2020-Central Tax (E-way bill validity effective 1 January 2021).
+With effect from 1 January 2021, an e-way bill for cargo other than over dimensional cargo is valid for 1 day for distance up to 200 km and 1 additional day for every 200 km or part thereof.

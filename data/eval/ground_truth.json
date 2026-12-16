@@ -1,0 +1,510 @@
+{
+  "P1.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Malaprabha Cement Distributors (Demo)",
+      "gstin": "29ZZMFM1001A1ZT",
+      "state_as_printed": "29",
+      "address": "Belagavi"
+    },
+    "buyer": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "invoice_no": "MCD/26-27/1184",
+    "invoice_date_iso": "2026-11-03",
+    "invoice_date_as_printed": "03/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "OPC 53 grade cement",
+        "hsn_sac": "2523",
+        "qty": "200",
+        "uqc_as_printed": "BAG",
+        "unit_price": "340.00",
+        "taxable_value": "68000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "6120.00",
+        "sgst_amount": "6120.00",
+        "igst_amount": "0.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "68000.00",
+      "cgst": "6120.00",
+      "sgst": "6120.00",
+      "igst": "0.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "80240.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "P2.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Tungabhadra Steel (Demo)",
+      "gstin": "29ZZTCT2002B1ZG",
+      "state_as_printed": "29",
+      "address": "Hosapete"
+    },
+    "buyer": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "invoice_no": "TS/2627/0457",
+    "invoice_date_iso": "2026-11-05",
+    "invoice_date_as_printed": "05/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "TMT bars Fe500 12 mm",
+        "hsn_sac": "7214",
+        "qty": "2000",
+        "uqc_as_printed": "KGS",
+        "unit_price": "60.00",
+        "taxable_value": "120000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "10800.00",
+        "sgst_amount": "10800.00",
+        "igst_amount": "0.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "120000.00",
+      "cgst": "10800.00",
+      "sgst": "10800.00",
+      "igst": "0.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "141600.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "P3.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Deccan Paints Depot (Demo)",
+      "gstin": "29ZZDFD3003C1Z1",
+      "state_as_printed": "29",
+      "address": "Dharwad"
+    },
+    "buyer": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "invoice_no": "DPD-2611-0093",
+    "invoice_date_iso": "2026-11-07",
+    "invoice_date_as_printed": "07/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Exterior emulsion 20 L",
+        "hsn_sac": "3209",
+        "qty": "30",
+        "uqc_as_printed": "NOS",
+        "unit_price": "1500.00",
+        "taxable_value": "45000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "4050.00",
+        "sgst_amount": "4050.00",
+        "igst_amount": "0.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "45000.00",
+      "cgst": "4050.00",
+      "sgst": "4050.00",
+      "igst": "0.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "53100.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "P4.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Konkan Pipes and Fittings (Demo)",
+      "gstin": "27ZZKFK4004D1ZM",
+      "state_as_printed": "27",
+      "address": "Kolhapur"
+    },
+    "buyer": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "invoice_no": "KPF/MH/26/7781",
+    "invoice_date_iso": "2026-11-10",
+    "invoice_date_as_printed": "10/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "PVC pipe 4 inch 6 m",
+        "hsn_sac": "3917",
+        "qty": "100",
+        "uqc_as_printed": "NOS",
+        "unit_price": "300.00",
+        "taxable_value": "30000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "0.00",
+        "sgst_amount": "0.00",
+        "igst_amount": "5400.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "30000.00",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "5400.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "35400.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "P5.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Gadag Hardware Wholesale (Demo)",
+      "gstin": "29ZZGPG5005E1Z0",
+      "state_as_printed": "29",
+      "address": "Gadag"
+    },
+    "buyer": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "invoice_no": "GHW/1123",
+    "invoice_date_iso": "2026-11-11",
+    "invoice_date_as_printed": "11/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "GI pipe fittings assorted",
+        "hsn_sac": "7307",
+        "qty": "500",
+        "uqc_as_printed": "NOS",
+        "unit_price": "50.00",
+        "taxable_value": "25000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "0.00",
+        "sgst_amount": "0.00",
+        "igst_amount": "4500.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "25000.00",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "4500.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "29500.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "P6.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Malaprabha Cement Distributors (Demo)",
+      "gstin": "29ZZMFM1001A1ZT",
+      "state_as_printed": "29",
+      "address": "Belagavi"
+    },
+    "buyer": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "invoice_no": "MCD/26-27/1302",
+    "invoice_date_iso": "2026-11-12",
+    "invoice_date_as_printed": "12/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "OPC 53 grade cement",
+        "hsn_sac": "2523",
+        "qty": "100",
+        "uqc_as_printed": "BAG",
+        "unit_price": "340.00",
+        "taxable_value": "34000.00",
+        "gst_rate_pct": "28",
+        "cgst_amount": "4760.00",
+        "sgst_amount": "4760.00",
+        "igst_amount": "0.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "34000.00",
+      "cgst": "4760.00",
+      "sgst": "4760.00",
+      "igst": "0.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "43520.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "S1.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "buyer": {
+      "name": "Navanagar Builders (Demo)",
+      "gstin": "29ZZNFN8008H1ZS",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "invoice_no": "KCH/26-27/0412",
+    "invoice_date_iso": "2026-11-06",
+    "invoice_date_as_printed": "06/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "OPC 53 grade cement",
+        "hsn_sac": "2523",
+        "qty": "100",
+        "uqc_as_printed": "BAG",
+        "unit_price": "390.00",
+        "taxable_value": "39000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "3510.00",
+        "sgst_amount": "3510.00",
+        "igst_amount": "0.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "39000.00",
+      "cgst": "3510.00",
+      "sgst": "3510.00",
+      "igst": "0.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "46020.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "S2.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "buyer": {
+      "name": "Sahyadri Constructions (Demo)",
+      "gstin": "29ZZSCS9009J1ZG",
+      "state_as_printed": "29",
+      "address": "Belagavi"
+    },
+    "invoice_no": "KCH/26-27/0437",
+    "invoice_date_iso": "2026-11-18",
+    "invoice_date_as_printed": "18/11/2026",
+    "place_of_supply_as_printed": "29",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "TMT bars Fe500 12 mm",
+        "hsn_sac": "7214",
+        "qty": "1000",
+        "uqc_as_printed": "KGS",
+        "unit_price": "70.00",
+        "taxable_value": "70000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "6300.00",
+        "sgst_amount": "6300.00",
+        "igst_amount": "0.00",
+        "cess_amount": "0.00"
+      },
+      {
+        "description": "OPC 53 grade cement",
+        "hsn_sac": "2523",
+        "qty": "100",
+        "uqc_as_printed": "BAG",
+        "unit_price": "400.00",
+        "taxable_value": "40000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "3600.00",
+        "sgst_amount": "3600.00",
+        "igst_amount": "0.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "110000.00",
+      "cgst": "9900.00",
+      "sgst": "9900.00",
+      "igst": "0.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "129800.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  },
+  "S4.jpg": {
+    "doc_type": "TAX_INVOICE",
+    "supplier": {
+      "name": "Kittur Cement and Hardware (Demo)",
+      "gstin": "29ZZKPK4821M1Z5",
+      "state_as_printed": "29",
+      "address": "Hubballi"
+    },
+    "buyer": {
+      "name": "Panaji Interiors (Demo)",
+      "gstin": "30ZZPFP1010K1ZI",
+      "state_as_printed": "30",
+      "address": "Panaji"
+    },
+    "invoice_no": "KCH/26-27/0451",
+    "invoice_date_iso": "2026-11-24",
+    "invoice_date_as_printed": "24/11/2026",
+    "place_of_supply_as_printed": "30",
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "GI pipe fittings assorted",
+        "hsn_sac": "7307",
+        "qty": "800",
+        "uqc_as_printed": "NOS",
+        "unit_price": "50.00",
+        "taxable_value": "40000.00",
+        "gst_rate_pct": "18",
+        "cgst_amount": "0.00",
+        "sgst_amount": "0.00",
+        "igst_amount": "7200.00",
+        "cess_amount": "0.00"
+      }
+    ],
+    "totals": {
+      "taxable_value": "40000.00",
+      "cgst": "0.00",
+      "sgst": "0.00",
+      "igst": "7200.00",
+      "cess": "0.00",
+      "round_off": "0.00",
+      "grand_total": "47200.00"
+    },
+    "confidence": {
+      "supplier_gstin": 0.98,
+      "buyer_gstin": 0.98,
+      "invoice_no": 0.98,
+      "invoice_date": 0.98,
+      "taxable_value": 0.98,
+      "tax_amounts": 0.98,
+      "grand_total": 0.99
+    },
+    "image_issues": [],
+    "notes": null
+  }
+}

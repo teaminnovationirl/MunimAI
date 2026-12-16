@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+MunimAI Policy Defaults.
+Reconciliation tolerance is 100 paise per tax head and taxable value. Supplier nudges begin 3 days before the supplier GSTR-1 due date.

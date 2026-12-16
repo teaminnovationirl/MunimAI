@@ -1,0 +1,5 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Sections 7 and 8 of IGST Act, 2017: Inter-State and Intra-State supply.
+Where the location of the supplier and the place of supply are in two different States or Union Territories, it is an inter-State supply chargeable to IGST.
+Where the location of the supplier and the place of supply are in the same State, it is an intra-State supply chargeable to CGST and SGST.

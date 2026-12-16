@@ -1,0 +1,83 @@
+# needs native review
+common:
+  not_registered: "ಈ ಸಂಖ್ಯೆ MunimAI ನಲ್ಲಿ ನೋಂದಣಿಯಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಅಕೌಂಟೆಂಟ್ ಅವರನ್ನು ಕೇಳಿ."
+  help: "ಯಾವುದೇ ಬಿಲ್ ಫೋಟೋ ಕಳುಹಿಸಿ. ಅಂಗಡಿಯಿಂದ ಸರಕು ಹೊರಟಾಗ ತಿಳಿಸಿ. ಜಿಎಸ್‌ಟಿ ಪ್ರಶ್ನೆ ಕೇಳಿ."
+  cancelled: "ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ. ಸಹಾಯ ಬೇಕಾದಾಗ ತಿಳಿಸಿ."
+  credential_warning: "ನಿಮ್ಮ GST ಪೋರ್ಟಲ್ ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ, MunimAI ಗೂ ಸಹ."
+  voice_not_understood: "ಧ್ವನಿ ಸಂದೇಶ ಅರ್ಥವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಕಳುಹಿಸಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ."
+  voice_echo: "ನಾನು ಕೇಳಿಸಿಕೊಂಡಿದ್ದು: {transcript}"
+  unknown_menu: "ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ? ಕೆಳಗಿನ ಆಯ್ಕೆ ಆರಿಸಿ ಅಥವಾ ಬಿಲ್ ಫೋಟೋ ಕಳುಹಿಸಿ."
+  confirm_language: "ಇನ್ನು ಮುಂದೆ {lang_name} ನಲ್ಲಿ ಉತ್ತರಿಸಲೇ?"
+  language_updated: "ಭಾಷೆಯನ್ನು {lang_name} ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ."
+  pending_list: "ನಿಮ್ಮ ಬಳಿ {count} ಬಾಕಿ ಅನುಮೋದನೆ(ಗಳು) ಇವೆ."
+  no_pending: "ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಬಾಕಿ ಅನುಮೋದನೆಗಳಿಲ್ಲ."
+  status_summary: "ತಿಂಗಳು {period}: {purchases_count} ಖರೀದಿ ಬಿಲ್‌ಗಳು ({purchases_total}), {sales_count} ಮಾರಾಟ ಬಿಲ್‌ಗಳು ({sales_total}), {pending_approvals} ಬಾಕಿ ಅನುಮೋದನೆ(ಗಳು)."
+
+capture:
+  received: "ಸರಿ, ನಿಮ್ಮ ಬಿಲ್ ಓದುತ್ತಿದ್ದೇನೆ."
+  retake:
+    blurry: "ಫೋಟೋ ಮಸುಕಾಗಿದೆ. ಬಿಲ್ ಅನ್ನು ಸಮತಟ್ಟಾಗಿ ಬೆಳಕಿನಲ್ಲಿ ಇಟ್ಟು, ಫೋನ್ ಅಲುಗಾಡಿಸದೆ ಮತ್ತೆ ಕಳುಹಿಸಿ."
+    dark: "ಫೋಟೋ ತುಂಬಾ ಕತ್ತಲಾಗಿದೆ. ಬೆಳಕಿನಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಫೋಟೋ ತೆಗೆದು ಕಳುಹಿಸಿ."
+    overexposed: "ಫೋಟೋದಲ್ಲಿ ಬೆಳಕಿನ ಪ್ರತಿಫಲನ ಹೆಚ್ಚಾಗಿದೆ. ಫ್ಲ್ಯಾಶ್ ಇಲ್ಲದೆ ಮತ್ತೆ ಫೋಟೋ ಕಳುಹಿಸಿ."
+    small: "ಫೋಟೋ ತುಂಬಾ ಚಿಕ್ಕದಾಗಿದೆ. ಪೂರ್ಣ ಬಿಲ್ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುವಂತೆ ಹತ್ತಿರದಿಂದ ಕಳುಹಿಸಿ."
+  saved: "{party} ಅವರಿಂದ {direction} ಬಿಲ್: {total}, GST {tax}. ಉಳಿಸಲಾಗಿದೆ."
+  saved_with_warning: "{party} ಅವರಿಂದ {direction} ಬಿಲ್: {total}, GST {tax}. ಉಳಿಸಲಾಗಿದೆ. ಎಚ್ಚರಿಕೆ: {warning}"
+  rate_warning: "HSN {hsn} ಗೆ {effective_from} ರಿಂದ {expected_pct}% GST ಇದೆ ({citation}), ಆದರೆ ಈ ಬಿಲ್‌ನಲ್ಲಿ {charged_pct}% ಹಾಕಲಾಗಿದೆ. ನೀವು {excess} ಹೆಚ್ಚುವರಿ ಪಾವತಿಸುತ್ತಿರಬಹುದು. ಸರಿಪಡಿಸಿದ ಬಿಲ್ ಕೇಳಿ."
+  needs_review: "ಬಿಲ್ ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಒಂದು ಸಮಸ್ಯೆ ಇದೆ: {problem}. ನಿಮ್ಮ ಅಕೌಂಟೆಂಟ್ ಪರಿಶೀಲಿಸುತ್ತಾರೆ."
+  duplicate: "ಈ ಬಿಲ್ ಫೋಟೋ ಈಗಾಗಲೇ {date} ರಂದು ಬಂದಿದೆ."
+  duplicate_question: "ಇದು {date} ರಂದು ಬಂದ ಬಿಲ್‌ನಂತಿದೆ. ಇದು ಹೊಸ ಬಿಲ್ ಅಥವಾ ಅದೇ ಬಿಲ್?"
+  not_invoice: "ಇದು GST ತೆರಿಗೆ ಇನ್‌ವಾಯ್ಸ್ ಅಲ್ಲ ({doc_type}). ಅಕೌಂಟೆಂಟ್ ಪರಿಶೀಲನೆಗೆ ಉಳಿಸಲಾಗಿದೆ."
+  failed: "ಈ ಬಿಲ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಅಕೌಂಟೆಂಟ್ ಪರಿಶೀಲಿಸುತ್ತಾರೆ."
+  confirm_field: "ದಯವಿಟ್ಟು {field} ಖಚಿತಪಡಿಸಿ: {value}?"
+  confirm_field_ask_value: "ದಯವಿಟ್ಟು ಸರಿಯಾದ {field} ಟೈಪ್ ಮಾಡಿ, ಅಥವಾ ಸ್ಪಷ್ಟ ಫೋಟೋ ಕಳುಹಿಸಿ."
+  suggest_dispatch: "ಇದು ಲಾರಿಯಲ್ಲಿ ಹೋಗುತ್ತಿದೆಯೇ? {invoice_no} ({total}) ಗೆ ಇ-ವೇ ಬಿಲ್ ತಯಾರಿಸಬಹುದು."
+
+recon:
+  nudge_ready: "{count} ಪೂರೈಕೆದಾರರು {tax} GST ಕ್ರೆಡಿಟ್ (ITC) ಬಿಲ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿಲ್ಲ. ನೆನಪಿಸುವ ಸಂದೇಶ ತಯಾರಿಸಿದ್ದೇನೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸಿ."
+  resolved: "{supplier} ಬಿಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ್ದಾರೆ. {tax} ಕ್ರೆಡಿಟ್ ಸುರಕ್ಷಿತವಾಗಿದೆ."
+  missing_in_books_ask: "{supplier} ಇನ್‌ವಾಯ್ಸ್ {invoice_no} ({total}) ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ್ದಾರೆ. ನೀವು ಖರೀದಿಸಿದ್ದೀರಾ? ಬಿಲ್ ಫೋಟೋ ಕಳುಹಿಸಿ."
+
+nudge:
+  template:
+    NOT_YET_UPLOADED: "ನಮಸ್ಕಾರ {supplier_name}. ಇದು {owner_business} (GSTIN {owner_gstin}). ಇನ್‌ವಾಯ್ಸ್ {invoice_list} ನಮ್ಮ GST ದಾಖಲೆಗಳಲ್ಲಿ ಇನ್ನೂ ಕಾಣಿಸುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು {deadline} ಒಳಗೆ GSTR-1 ಅಥವಾ IFF ನಲ್ಲಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಧನ್ಯವಾದಗಳು."
+    VALUE_MISMATCH: "ನಮಸ್ಕಾರ {supplier_name}. ಇದು {owner_business} (GSTIN {owner_gstin}). ಇನ್‌ವಾಯ್ಸ್ {invoice_list} ಮೊತ್ತದಲ್ಲಿ ವ್ಯತ್ಯಾಸವಿದೆ. ದಯವಿಟ್ಟು {deadline} ಒಳಗೆ GSTR-1 ಅಥವಾ IFF ನಲ್ಲಿ ಸರಿಪಡಿಸಿ. ಧನ್ಯವಾದಗಳು."
+    TAX_HEAD_MISMATCH: "ನಮಸ್ಕಾರ {supplier_name}. ಇದು {owner_business} (GSTIN {owner_gstin}). ಇನ್‌ವಾಯ್ಸ್ {invoice_list} ನಲ್ಲಿ ತೆರಿಗೆ ಪ್ರಕಾರ ತಪ್ಪಾಗಿದೆ (IGST/CGST-SGST). ದಯವಿಟ್ಟು {deadline} ಒಳಗೆ ಕ್ರೆಡಿಟ್ ನೋಟ್ ಮತ್ತು ಹೊಸ ಇನ್‌ವಾಯ್ಸ್ ನೀಡಿ. ಧನ್ಯವಾದಗಳು."
+    GSTIN_MISMATCH: "ನಮಸ್ಕಾರ {supplier_name}. ಇದು {owner_business} (GSTIN {owner_gstin}). ಇನ್‌ವಾಯ್ಸ್ {invoice_list} ನಲ್ಲಿ GSTIN ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ನಮ್ಮ GSTIN {owner_gstin} ಗೆ {deadline} ಒಳಗೆ ಸರಿಪಡಿಸಿ. ಧನ್ಯವಾದಗಳು."
+
+eway:
+  not_required: "ಇ-ವೇ ಬಿಲ್ ಅಗತ್ಯವಿಲ್ಲ: ಮೌಲ್ಯ {value} ಮಿತಿ {threshold} ಕ್ಕಿಂತ ಹೆಚ್ಚಿಲ್ಲ ({citation})."
+  ask_missing_slot: "ಇ-ವೇ ಬಿಲ್ ತಯಾರಿಸಲು ದಯವಿಟ್ಟು {slot} ತಿಳಿಸಿ."
+  pick_invoice: "ಈ ಸಾಗಣೆಗೆ ಯಾವ ಇನ್‌ವಾಯ್ಸ್?"
+  validation_error: "ಇ-ವೇ ಬಿಲ್ ತಯಾರಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ: {error}. ದಯವಿಟ್ಟು ಸರಿಪಡಿಸಿದ ವಿವರ ಕಳುಹಿಸಿ."
+  ready: "{customer} ಗೆ {invoice_no} ಇ-ವೇ ಬಿಲ್. ಮೌಲ್ಯ {value}. ವಾಹನ {vehicle}. ದೂರ {km} km. ಮಾನ್ಯತೆ {valid_upto} ವರೆಗೆ."
+  approval_request: "{customer} ಗೆ {invoice_no} ಇ-ವೇ ಬಿಲ್. ಮೌಲ್ಯ {value}. ವಾಹನ {vehicle}. ದೂರ {km} km. ಮಾನ್ಯತೆ {valid_upto} ವರೆಗೆ. ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್‌ನಲ್ಲಿ ರಚಿಸಲೇ?"
+  generated: "SANDBOX ಇ-ವೇ ಬಿಲ್ {ewb_no} ({invoice_no}) ರಚಿಸಲಾಗಿದೆ. ವಾಹನ {vehicle}. ಮಾನ್ಯತೆ {valid_upto} ವರೆಗೆ."
+  transporter_notice: "{business} ರಿಂದ ಸಾಗಣೆ ಸೂಚನೆ: ಇನ್‌ವಾಯ್ಸ್ {invoice_no}, SANDBOX ಇ-ವೇ ಬಿಲ್ {ewb_no}, ವಾಹನ {vehicle}, ಸ್ಥಳ {destination}, ಮಾನ್ಯತೆ {valid_upto}. ಅನುಮೋದನೆ ID: {approval_id}."
+  expiry_soon: "ನೆನಪು: {invoice_no} ಗೆ SANDBOX ಇ-ವೇ ಬಿಲ್ {ewb_no} ಅವಧಿ {valid_upto} ಕ್ಕೆ ಮುಗಿಯುತ್ತದೆ. ತಲುಪಿದ ನಂತರ Delivered ಒತ್ತಿ."
+  delivered: "{invoice_no} (EWB {ewb_no}) ತಲುಪಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ."
+
+rules:
+  ask_prompt: "ದಯವಿಟ್ಟು ನಿಮ್ಮ GST ಪ್ರಶ್ನೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ (ಉದಾ: 'GST ಎಂದರೇನು?', 'ಸಿಮೆಂಟ್ GST ದರ', 'ITC ಕ್ಲೈಮ್ ಮಾಡಬಹುದೇ?', ಅಥವಾ 'ಇ-ವೇ ಬಿಲ್ ಮಿತಿ ಎಷ್ಟು?')."
+  no_source: "ಇದಕ್ಕೆ ಅಧಿಕೃತ ಆಧಾರ ನನ್ನ ಬಳಿ ಇಲ್ಲ. ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಅಕೌಂಟೆಂಟ್ ಅವರಿಗೆ ಕಳುಹಿಸಿದ್ದೇನೆ."
+  unverified_suffix: " (ಪರಿಶೀಲಿಸದ ನಿಯಮ — ದಯವಿಟ್ಟು ಅಕೌಂಟೆಂಟ್ ಬಳಿ ಖಚಿತಪಡಿಸಿ.)"
+  escalated: "ಪ್ರಶ್ನೆಯನ್ನು ನಿಮ್ಮ ಅಕೌಂಟೆಂಟ್ ಅವರಿಗೆ ಕಳುಹಿಸಲಾಗಿದೆ."
+
+month:
+  summary: "{month} ಸಾರಾಂಶ: {purchases_count} ಖರೀದಿ ಬಿಲ್‌ಗಳು {purchases}, ಮಾರಾಟ {sales}. ಬಳಸಿದ GST ಕ್ರೆಡಿಟ್ {itc}. ಪಾವತಿಸಬೇಕಾದ ತೆರಿಗೆ {cash} ({due} ಒಳಗೆ). ಅಪಾಯದಲ್ಲಿರುವ ಕ್ರೆಡಿಟ್ {at_risk}. {pending_note}"
+
+btn:
+  approve: "ಅನುಮೋದಿಸಿ"
+  edit: "ತಿದ್ದುಪಡಿ"
+  reject: "ತಿರಸ್ಕರಿಸಿ"
+  "yes": "ಹೌದು"
+  "no": "ಇಲ್ಲ"
+  prepare: "ತಯಾರಿಸಿ"
+  generate: "ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ರಚಿಸಿ"
+  cancel: "ರದ್ದು"
+  delivered: "ತಲುಪಿದೆ"
+  send_bill: "ಬಿಲ್ ಕಳುಹಿಸಿ"
+  dispatch_goods: "ಸರಕು ಕಳುಹಿಸಿ"
+  ask_gst: "GST ಪ್ರಶ್ನೆ ಕೇಳಿ"
+  new_bill: "ಹೊಸ ಬಿಲ್"
+  same_bill: "ಅದೇ ಬಿಲ್"
+  switch_lang: "ಭಾಷೆ ಬದಲಿಸಿ"

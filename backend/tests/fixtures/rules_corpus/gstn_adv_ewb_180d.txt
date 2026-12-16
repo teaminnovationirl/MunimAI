@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+E-Way Bill Portal Advisory on 180-day document age limit effective 1 January 2025.
+An e-way bill cannot be generated for documents dated more than 180 days prior to the date of e-way bill generation.

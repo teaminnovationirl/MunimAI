@@ -1,0 +1,123 @@
+# SYNTHETIC DEMO DATA FOR MUNIMAI. NOT REAL BUSINESSES.
+meta:
+  period: "2026-11"
+  timezone: "Asia/Kolkata"
+
+users:
+  accountants:
+    - {key: CA_1, full_name: "Ananya Rao (Demo CA)", email: "ca@demo.munimai.local", clients: [BIZ_KITTUR, BIZ_SAVADATTI, BIZ_GOKUL]}
+    - {key: CA_2, full_name: "Rohit Desai (Demo CA)", email: "ca2@demo.munimai.local", clients: [BIZ_OTHER]}
+  admins:
+    - {key: ADMIN_1, full_name: "Demo Admin", email: "admin@demo.munimai.local"}
+  password_env: {accountants: DEMO_ACCOUNTANT_PASSWORD, admins: DEMO_ADMIN_PASSWORD}
+
+businesses:
+  BIZ_KITTUR:
+    legal_name: "Kittur Cement and Hardware (Demo)"
+    trade_name: "Kittur Cement and Hardware"
+    gstin: "29ZZKPK4821M1Z5"
+    address_line: "Demo Market Road"
+    city: "Hubballi"
+    pincode: "580020"
+    filing_frequency: MONTHLY
+    owner: {full_name: "Basavaraj Kittur (fictional)", phone: "+919000000101", preferred_lang: kn}
+    consent_at: "2026-11-01T09:00:00+05:30"
+  BIZ_SAVADATTI: {legal_name: "Savadatti Kirana Wholesale (Demo)", gstin: "29ZZSPS2121N1ZY", city: "Dharwad", pincode: "580001",
+                  filing_frequency: MONTHLY, owner: {full_name: "Owner Two (fictional)", phone: "+919000000102", preferred_lang: kn},
+                  generated_activity: {seed: 11, purchases: 6, sales: 5, planted: [MISSING_IN_2B, LOW_CONFIDENCE]}}
+  BIZ_GOKUL:     {legal_name: "Gokul Road Auto Spares (Demo)", gstin: "29ZZGPG3131P1ZE", city: "Hubballi", pincode: "580020",
+                  filing_frequency: MONTHLY, owner: {full_name: "Owner Three (fictional)", phone: "+919000000103", preferred_lang: hi},
+                  generated_activity: {seed: 12, purchases: 4, sales: 4, planted: []}}
+  BIZ_OTHER:     {legal_name: "Belagavi Textiles (Demo)", gstin: "29ZZBFB4141Q1Z3", city: "Belagavi", pincode: "590001",
+                  filing_frequency: MONTHLY, owner: {full_name: "Owner Four (fictional)", phone: "+919000000104", preferred_lang: kn},
+                  generated_activity: {seed: 13, purchases: 3, sales: 3, planted: []}}
+
+parties:            # all belong to BIZ_KITTUR
+  SUP_A: {kind: SUPPLIER, name: "Malaprabha Cement Distributors (Demo)", gstin: "29ZZMFM1001A1ZT", city: "Belagavi", pincode: "590001", phone: "+919000000201", lang: kn}
+  SUP_B: {kind: SUPPLIER, name: "Tungabhadra Steel (Demo)", gstin: "29ZZTCT2002B1ZG", city: "Hosapete", pincode: "583201", phone: "+919000000202", lang: kn}
+  SUP_C: {kind: SUPPLIER, name: "Deccan Paints Depot (Demo)", gstin: "29ZZDFD3003C1Z1", city: "Dharwad", pincode: "580001", phone: "+919000000203", lang: en}
+  SUP_D: {kind: SUPPLIER, name: "Konkan Pipes and Fittings (Demo)", gstin: "27ZZKFK4004D1ZM", city: "Kolhapur", pincode: "416001", phone: "+919000000204", lang: hi}
+  SUP_E: {kind: SUPPLIER, name: "Gadag Hardware Wholesale (Demo)", gstin: "29ZZGPG5005E1Z0", city: "Gadag", pincode: "582101", phone: "+919000000205", lang: kn}
+  SUP_F: {kind: SUPPLIER, name: "Shree Ganesh Electricals (Demo)", gstin: "29ZZSPS6006F1Z7", city: "Hubballi", pincode: "580020", phone: "+919000000206", lang: kn}
+  SUP_G: {kind: SUPPLIER, name: "Belagavi Wire and Nails (Demo)", gstin: "29ZZBFB7007G1ZL", city: "Belagavi", pincode: "590001", phone: "+919000000207", lang: kn}
+  CUS_1: {kind: CUSTOMER, name: "Navanagar Builders (Demo)", gstin: "29ZZNFN8008H1ZS", city: "Hubballi", pincode: "580025"}
+  CUS_2: {kind: CUSTOMER, name: "Sahyadri Constructions (Demo)", gstin: "29ZZSCS9009J1ZG", city: "Belagavi", pincode: "590001"}
+  CUS_3: {kind: CUSTOMER, name: "Panaji Interiors (Demo)", gstin: "30ZZPFP1010K1ZI", city: "Panaji", pincode: "403001"}
+  TRN_1: {kind: TRANSPORTER, name: "Durga Roadlines (Demo)", gstin: "29ZZDFD1111L1ZL", city: "Hubballi", pincode: "580020", phone: "+919000000301", lang: kn}
+
+purchases:          # printed on the bill exactly like this; tax_type is what the bill charges
+  - {id: P1, supplier: SUP_A, invoice_no: "MCD/26-27/1184", date: "2026-11-03", pos: "29", tax_type: CGST_SGST,
+     lines: [{desc: "OPC 53 grade cement", hsn: "2523", qty: "200", uqc: BAG, price: "340.00", rate: "18"}],
+     totals: {taxable: "68000.00", cgst: "6120.00", sgst: "6120.00", igst: "0.00", total: "80240.00"},
+     portal: {uploaded_at: "2026-12-05T11:00:00+05:30"}}
+  - {id: P2, supplier: SUP_B, invoice_no: "TS/2627/0457", date: "2026-11-05", pos: "29", tax_type: CGST_SGST,
+     lines: [{desc: "TMT bars Fe500 12 mm", hsn: "7214", qty: "2000", uqc: KGS, price: "60.00", rate: "18"}],
+     totals: {taxable: "120000.00", cgst: "10800.00", sgst: "10800.00", igst: "0.00", total: "141600.00"},
+     portal: {uploaded_at: null, upload_on_demo_action: "2026-12-10T11:00:00+05:30"}}
+  - {id: P3, supplier: SUP_C, invoice_no: "DPD-2611-0093", date: "2026-11-07", pos: "29", tax_type: CGST_SGST,
+     lines: [{desc: "Exterior emulsion 20 L", hsn: "3209", qty: "30", uqc: NOS, price: "1500.00", rate: "18"}],
+     totals: {taxable: "45000.00", cgst: "4050.00", sgst: "4050.00", igst: "0.00", total: "53100.00"},
+     portal: {uploaded_at: "2026-12-09T15:00:00+05:30",
+              reported: {taxable: "40500.00", cgst: "3645.00", sgst: "3645.00", igst: "0.00", total: "47790.00"}}}
+  - {id: P4, supplier: SUP_D, invoice_no: "KPF/MH/26/7781", date: "2026-11-10", pos: "29", tax_type: IGST,
+     lines: [{desc: "PVC pipe 4 inch 6 m", hsn: "3917", qty: "100", uqc: NOS, price: "300.00", rate: "18"}],
+     totals: {taxable: "30000.00", cgst: "0.00", sgst: "0.00", igst: "5400.00", total: "35400.00"},
+     portal: {uploaded_at: "2026-12-02T10:00:00+05:30"}}
+  - {id: P5, supplier: SUP_E, invoice_no: "GHW/1123", date: "2026-11-11", pos: "29", tax_type: IGST,   # wrong: intra-state
+     lines: [{desc: "GI pipe fittings assorted", hsn: "7307", qty: "500", uqc: NOS, price: "50.00", rate: "18"}],
+     totals: {taxable: "25000.00", cgst: "0.00", sgst: "0.00", igst: "4500.00", total: "29500.00"},
+     portal: {uploaded_at: "2026-12-10T08:30:00+05:30"}}
+  - {id: P6, supplier: SUP_A, invoice_no: "MCD/26-27/1302", date: "2026-11-12", pos: "29", tax_type: CGST_SGST,  # wrong: 28%
+     lines: [{desc: "OPC 53 grade cement", hsn: "2523", qty: "100", uqc: BAG, price: "340.00", rate: "28"}],
+     totals: {taxable: "34000.00", cgst: "4760.00", sgst: "4760.00", igst: "0.00", total: "43520.00"},
+     portal: {uploaded_at: "2026-12-05T11:00:00+05:30"}}
+  - {id: P7, supplier: SUP_F, invoice_no: "SGE/26/0871", date: "2026-11-14", pos: "29", tax_type: CGST_SGST,
+     lines: [{desc: "Modular switch board", hsn: "8536", qty: "40", uqc: NOS, price: "300.00", rate: "18"}],
+     totals: {taxable: "12000.00", cgst: "1080.00", sgst: "1080.00", igst: "0.00", total: "14160.00"},
+     portal: {uploaded_at: "2026-12-07T16:00:00+05:30"},
+     images: [{variant: blur_heavy}, {variant: clean}]}       # first photo must fail the quality gate
+portal_only:        # in IMS and GSTR-2B, never captured by the owner
+  - {id: P8, supplier: SUP_G, invoice_no: "BWN/26-27/0318", date: "2026-11-20", pos: "29", tax_type: CGST_SGST,
+     lines: [{desc: "GI binding wire", hsn: "7217", qty: "400", uqc: KGS, price: "55.00", rate: "18"}],
+     totals: {taxable: "22000.00", cgst: "1980.00", sgst: "1980.00", igst: "0.00", total: "25960.00"},
+     portal: {uploaded_at: "2026-12-06T12:00:00+05:30"}}
+
+sales:
+  - {id: S1, customer: CUS_1, invoice_no: "KCH/26-27/0412", date: "2026-11-06", pos: "29", tax_type: CGST_SGST,
+     lines: [{desc: "OPC 53 grade cement", hsn: "2523", qty: "100", uqc: BAG, price: "390.00", rate: "18"}],
+     totals: {taxable: "39000.00", cgst: "3510.00", sgst: "3510.00", igst: "0.00", total: "46020.00"}}
+  - {id: S2, customer: CUS_2, invoice_no: "KCH/26-27/0437", date: "2026-11-18", pos: "29", tax_type: CGST_SGST,
+     lines: [{desc: "TMT bars Fe500 12 mm", hsn: "7214", qty: "1000", uqc: KGS, price: "70.00", rate: "18"},
+             {desc: "OPC 53 grade cement", hsn: "2523", qty: "100", uqc: BAG, price: "400.00", rate: "18"}],
+     totals: {taxable: "110000.00", cgst: "9900.00", sgst: "9900.00", igst: "0.00", total: "129800.00"},
+     dispatch: {transporter: TRN_1, vehicle_first_try: "KA25AB123", vehicle: "KA25AB1234", from_pin: "580020", to_pin: "590001"}}
+  - {id: S3, kind: B2C_SUMMARY, invoice_no: "B2CS-2026-11", date: "2026-11-30", pos: "29", tax_type: CGST_SGST, entered_by: CA_1,
+     lines: [{desc: "OPC 53 grade cement (counter sales)", hsn: "2523", qty: "375", uqc: BAG, price: "400.00", rate: "18"},
+             {desc: "GI pipe fittings (counter sales)", hsn: "7307", qty: "1800", uqc: NOS, price: "50.00", rate: "18"}],
+     totals: {taxable: "240000.00", cgst: "21600.00", sgst: "21600.00", igst: "0.00", total: "283200.00"}}
+  - {id: S4, customer: CUS_3, invoice_no: "KCH/26-27/0451", date: "2026-11-24", pos: "30", tax_type: IGST,
+     lines: [{desc: "GI pipe fittings assorted", hsn: "7307", qty: "800", uqc: NOS, price: "50.00", rate: "18"}],
+     totals: {taxable: "40000.00", cgst: "0.00", sgst: "0.00", igst: "7200.00", total: "47200.00"}}
+
+timeline:           # scripted events; the golden test and the demo autopilot both replay these
+  - {id: E01, at: "2026-11-03T18:10:00+05:30", actor: OWNER, action: send_bill_photo, ref: P1}
+  - {id: E02, at: "2026-11-05T17:30:00+05:30", actor: OWNER, action: send_bill_photo, ref: P2}
+  - {id: E03, at: "2026-11-06T12:00:00+05:30", actor: OWNER, action: send_bill_photo, ref: S1}
+  - {id: E04, at: "2026-11-07T16:45:00+05:30", actor: OWNER, action: send_bill_photo, ref: P3}
+  - {id: E05, at: "2026-11-10T11:20:00+05:30", actor: OWNER, action: send_bill_photo, ref: P4}
+  - {id: E06, at: "2026-11-11T15:00:00+05:30", actor: OWNER, action: send_bill_photo, ref: P5}
+  - {id: E07, at: "2026-11-12T11:00:00+05:30", actor: OWNER, action: send_bill_photo, ref: P6, live_in_video: true}
+  - {id: E08, at: "2026-11-14T10:00:00+05:30", actor: OWNER, action: send_bill_photo, ref: P7, image: 0, live_in_video: true}
+  - {id: E09, at: "2026-11-14T10:02:00+05:30", actor: OWNER, action: send_bill_photo, ref: P7, image: 1, live_in_video: true}
+  - {id: E10, at: "2026-11-18T10:25:00+05:30", actor: OWNER, action: send_bill_photo, ref: S2, live_in_video: true}
+  - {id: E11, at: "2026-11-18T10:30:00+05:30", actor: OWNER, action: voice_dispatch, ref: S2, vehicle: "KA25AB123", live_in_video: true}
+  - {id: E12, at: "2026-11-18T10:31:00+05:30", actor: OWNER, action: send_text, text: "KA25AB1234", live_in_video: true}
+  - {id: E13, at: "2026-11-18T10:32:00+05:30", actor: OWNER, action: approve_pending, kind: EWAY_SUBMIT, live_in_video: true}
+  - {id: E14, at: "2026-11-19T09:00:00+05:30", actor: OWNER, action: mark_delivered, ref: S2}
+  - {id: E15, at: "2026-11-24T13:00:00+05:30", actor: OWNER, action: send_bill_photo, ref: S4}
+  - {id: E16, at: "2026-11-30T19:00:00+05:30", actor: CA_1, action: add_b2c_summary, ref: S3}
+  - {id: E17, at: "2026-12-08T09:10:00+05:30", actor: OWNER, action: approve_pending, kind: SUPPLIER_MESSAGE, live_in_video: true}
+  - {id: E18, at: "2026-12-10T09:15:00+05:30", actor: OWNER, action: approve_pending, kind: SUPPLIER_MESSAGE}
+  - {id: E19, at: "2026-12-10T11:00:00+05:30", actor: ADMIN, action: supplier_upload, ref: P2, then: run_recon_now, live_in_video: true}
+  - {id: E20, at: "2026-12-10T12:00:00+05:30", actor: CA_1, action: build_approve_file, return_type: GSTR1, confirm: "FILE GSTR1 2026-11"}
+  - {id: E21, at: "2026-12-15T10:00:00+05:30", actor: CA_1, action: approve_file, return_type: GSTR3B, confirm: "FILE GSTR3B 2026-11", live_in_video: true}

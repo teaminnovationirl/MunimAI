@@ -1,0 +1,5 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Goods and Services Tax (GST) Overview in India.
+Goods and Services Tax (GST) is a unified, destination-based indirect tax levied on the supply of goods and services across India, replacing earlier central and state indirect levies.
+Within a state, GST splits equally into Central GST (CGST) and State GST (SGST), whereas inter-state supplies attract Integrated GST (IGST) administered through monthly GSTR-1, GSTR-2B, and GSTR-3B returns.

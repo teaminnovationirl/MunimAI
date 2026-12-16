@@ -1,0 +1,5 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Rule 36(4) of CGST Rules, 2017: Documentary requirements and conditions for claiming input tax credit.
+No input tax credit shall be availed by a registered person in respect of invoices or debit notes the details of which are required to be furnished under section 37(1), unless the details have been furnished by the supplier in GSTR-1 or IFF and communicated in GSTR-2B.
+If your supplier has not uploaded the invoice, input tax credit cannot be claimed until the supplier uploads it and it appears in GSTR-2B.

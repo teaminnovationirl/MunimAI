@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Rule 46 of CGST Rules, 2017: Tax invoice particulars.
+A tax invoice shall contain a consecutive serial number not exceeding sixteen characters, date of issue, supplier GSTIN, recipient GSTIN if registered, HSN code, taxable value, and tax amounts.

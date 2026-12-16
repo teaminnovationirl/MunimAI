@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Rule 88A of CGST Rules, 2017: Order of utilization of input tax credit.
+Input tax credit on account of integrated tax shall first be utilized towards payment of integrated tax, and the amount remaining, if any, may be utilized towards the payment of central tax and State tax in any order, subject to full exhaustion of integrated tax credit before using central or State tax credit.

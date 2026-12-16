@@ -1,0 +1,1 @@
+"""MunimAI FastAPI application package."""

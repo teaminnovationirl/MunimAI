@@ -1,0 +1,5 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Section 49 of CGST Act, 2017: Payment of tax and utilization of input tax credit.
+Input tax credit of integrated tax (IGST) shall first be utilized towards payment of integrated tax and the remaining amount may be utilized towards the payment of central tax and State tax in any order.
+Input tax credit on account of central tax (CGST) shall not be utilized towards payment of State tax (SGST), and State tax credit shall not be utilized towards payment of central tax.

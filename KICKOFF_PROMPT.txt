@@ -1,0 +1,17 @@
+Read AGENTS.md, .agents/rules/autonomous-build.md, and munim_PLAN.md completely (read munim_PLAN.md in chunks until the end of Appendix F so you do not miss any section or table). Completely ignore munim_CLAUDE.md and CLAUDE_CODE_PLANNING_PROMPT.md if present.
+
+You are executing a fully autonomous, solo, one-shot P0 build of MunimAI in D:\munimai. Do NOT stop to ask for approval or clarification between phases. Never edit munim_PLAN.md.
+
+First step before installing or running anything:
+1. Create D:\munimai\.caches\{uv,uv-python,pip,ruff,pnpm,pnpm-store,npm}, D:\munimai\.tmp, and D:\munimai\.pgdata.
+2. Export all D:-drive cache and TEMP/TMP environment variables for every shell command so NOTHING writes to C:.
+3. Check free space on C: and check which binaries are available (psql, initdb, pg_ctl, docker, python, uv, node, pnpm), then set up PostgreSQL strictly on D:\munimai\.pgdata per AGENTS.md Section 2.
+
+Then build MunimAI end-to-end through Phase 0, Phase 1, Phase 2, Phase 3, and Phase 4 (all P0 scope in AGENTS.md), writing domain tests first, self-healing every failing check/test, and updating PROGRESS.md after each phase.
+
+Stop ONLY when:
+- All backend unit, integration, invariant (Section 15.2), and Section 16 Golden Scenario tests pass.
+- Frontend lint, typecheck (with regenerated OpenAPI types), unit tests, and production build pass.
+- Postgres is seeded to stage `month_end`, FastAPI starts cleanly serving the built UI + API on http://localhost:8000, and a live smoke check passes `/health`, `/ready`, login (`ca@demo.munimai.local` / `demo-ca-pass`), and sending a sample bill via `/api/v1/sim/messages`.
+
+When finished, give me a concise summary with: the one-command local start instructions, demo logins, exact test/coverage counts, any deviations logged in docs/DECISIONS.md, and confirmation that everything stayed on D:.

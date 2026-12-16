@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+Section 36 of CGST Act, 2017: Period of retention of accounts and records.
+Every registered person required to keep and maintain books of account or other records shall retain them until the expiry of seventy-two months from the due date of furnishing of annual return for the year pertaining to such accounts and records.

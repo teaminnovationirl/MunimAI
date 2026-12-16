@@ -1,0 +1,4 @@
+TEST FIXTURE, NOT LEGAL TEXT
+
+GSTN Advisory on Invoice Management System (IMS) and GSTR-2B generation.
+GSTR-2B is auto-drafted on the 14th of the succeeding month based on supplier uploads and recipient IMS actions, where records with no action are deemed accepted.
