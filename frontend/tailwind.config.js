@@ -14,6 +14,15 @@ export default {
           bg: "#F3F4F6",
         },
       },
+      keyframes: {
+        rise: {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        rise: "rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both",
+      },
       fontFamily: {
         sans: [
           '"Noto Sans"',

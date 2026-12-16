@@ -1,157 +1,267 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, CheckCircle2, FileText, MessageSquare, ShieldAlert, Truck } from "lucide-react";
+import { Check, FileText, Github, Landmark, ShieldCheck } from "lucide-react";
+import { apiFetch } from "../../api/client";
 import { useAuth } from "../../app/AuthContext";
-import { SandboxBadge } from "../../components/Badges";
 
-const TOUR_STEPS = [
-  {
-    title: "1. Accountant Clients Overview",
-    desc: "See all MSME clients sorted by urgency — ITC at risk, open rate findings, and pending approvals.",
-    target: "/app",
-    icon: CheckCircle2,
-  },
-  {
-    title: "2. Bill Capture & HSN Rate Catch",
-    desc: "Synthetic cement invoice P6 charges 28% instead of 18% effective 22 Sep 2025 — catching ₹3,400 excess tax automatically.",
-    target: "/app/simulator",
-    icon: FileText,
-  },
-  {
-    title: "3. E-Way Bill Readiness (SANDBOX)",
-    desc: "Sales bill S2 checks ₹50,000 INTRA:29 threshold, fixes vehicle KA25AB1234, computes 100 km SEED distance, and issues sandbox EWB 9...",
-    target: "/app",
-    icon: Truck,
-  },
-  {
-    title: "4. Continuous IMS & GSTR-2B Reconciliation",
-    desc: "Matches book purchases vs portal records, identifies P2 missing bill, drafts owner-approved supplier nudge saving ₹21,600 cash.",
-    target: "/app",
-    icon: ShieldAlert,
-  },
-  {
-    title: "5. GSTR-1 / GSTR-3B Set-Off & Typed Filing",
-    desc: "Rule 88A optimal utilization drops cash tax from ₹40,610 to ₹19,010. Typed confirmation files cleanly in sandbox with ARN.",
-    target: "/app",
-    icon: CheckCircle2,
-  },
-  {
-    title: "6. Vernacular Simulator & Cited Rules Q&A",
-    desc: "Send bills or ask GST rate questions by date in Kannada, Hindi, or English — zero ungrounded numbers.",
-    target: "/app/simulator",
-    icon: MessageSquare,
-  },
+const DEMO_EMAIL = "ca@demo.munimai.local";
+const DEMO_PASSWORD = "demo-ca-pass";
+const REPO_URL = "https://github.com/teaminnovationirl/MunimAI";
+
+type Target = { path: string } | { tab: string };
+
+/** What the seeded month shows, straight from the golden-scenario tests (Section 16). */
+const LEDGER: { date: string; what: string; amount: string; tone: "risk" | "ok" | "plain" }[] = [
+  { date: "12 Nov", what: "Cement bill charged 28% GST where 18% applies since 22 Sep 2025", amount: "₹3,400 overcharge flagged", tone: "risk" },
+  { date: "14 Nov", what: "Blurry photo refused before any AI call; the retake was saved", amount: "", tone: "plain" },
+  { date: "18 Nov", what: "Wrong lorry number caught; e-way bill issued in the sandbox, valid till 19 Nov 23:59", amount: "", tone: "plain" },
+  { date: "8 Dec", what: "Three suppliers had not uploaded their bills before the GSTR-1 date", amount: "₹34,200 credit at risk", tone: "risk" },
+  { date: "10 Dec", what: "Owner approved one reminder in Kannada; the supplier uploaded", amount: "₹21,600 credit kept", tone: "ok" },
+  { date: "15 Dec", what: "GSTR-3B drafted with Rule 88A set-off; accountant filed in the sandbox", amount: "Cash tax ₹19,010, not ₹40,610", tone: "ok" },
 ];
+
+const SCREENS: { label: string; note: string; target: Target }[] = [
+  { label: "Clients by urgency", note: "The accountant's morning view across all clients", target: { path: "/app" } },
+  { label: "Owner chat", note: "Send a sample bill, or your own photo, as the shop owner", target: { path: "/app/simulator" } },
+  { label: "Reconciliation", note: "Books against IMS and GSTR-2B, rupees at risk by reason", target: { tab: "recon" } },
+  { label: "E-way bills", note: "Checks, NIC-shaped JSON and the sandbox bill number", target: { tab: "eway" } },
+  { label: "Returns", note: "GSTR-1 and GSTR-3B drafts, set-off matrix, typed filing", target: { tab: "returns" } },
+  { label: "Rules Q&A and audit", note: "Cited answers by date, and the hash-chained audit trail", target: { tab: "rules" } },
+];
+
+const GUARANTEES = [
+  "Every number is computed by code in paise; AI only reads fields and drafts words.",
+  "Nothing reaches a supplier, transporter or the tax portal without a person's approval.",
+  "Every rule flag cites an official notification, or MunimAI stays silent and asks the accountant.",
+  "Every action lands in an append-only, hash-chained audit log.",
+];
+
+const step = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
+
+function HeroChat() {
+  return (
+    <figure
+      aria-label="Example: the owner forwards a cement bill and MunimAI replies in Kannada"
+      className="rounded-[22px] bg-[#EFE9E3] p-4 sm:p-5 shadow-[0_30px_60px_-30px_rgba(110,26,38,0.45)] ring-1 ring-black/5"
+    >
+      <div className="flex items-center gap-2.5 border-b border-black/10 pb-3">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6E1A26] font-heading text-sm font-bold text-white">M</span>
+        <div className="leading-tight">
+          <div className="text-sm font-semibold text-gray-900">MunimAI</div>
+          <div className="text-xs text-[#5B6470]">Kittur Cement and Hardware, Hubballi</div>
+        </div>
+      </div>
+
+      <div className="space-y-3 pt-4">
+        <div className="ml-auto w-fit max-w-[78%] animate-rise rounded-2xl rounded-tr-md bg-[#6E1A26] p-2 text-white motion-reduce:animate-none" style={step(150)}>
+          <div className="w-44 rounded-lg bg-white p-2.5 text-[9px] leading-tight text-gray-500" aria-hidden="true">
+            <div className="font-semibold text-gray-800">Malaprabha Cement Distributors</div>
+            <div className="mt-1">MCD/26-27/1302 · 12-11-2026</div>
+            <div className="mt-2 flex justify-between border-t border-dashed border-gray-300 pt-1.5"><span>OPC 53 cement ×100</span><span>34,000</span></div>
+            <div className="flex justify-between"><span>CGST 14% + SGST 14%</span><span>9,520</span></div>
+            <div className="mt-1 flex justify-between font-semibold text-gray-800"><span>Total</span><span>43,520</span></div>
+          </div>
+          <p className="px-1 pt-1.5 text-sm" lang="kn">ಈ ಸಿಮೆಂಟ್ ಬಿಲ್ ಉಳಿಸಿ</p>
+          <p className="px-1 text-right text-[11px] text-white/70">11:00</p>
+        </div>
+
+        <div className="w-fit max-w-[88%] animate-rise rounded-2xl rounded-tl-md bg-white p-3 text-[15px] leading-relaxed text-gray-900 motion-reduce:animate-none" style={step(900)}>
+          <p lang="kn">
+            Malaprabha Cement ಅವರಿಂದ Purchase ಬಿಲ್: ₹43,520, GST ₹9,520. ಉಳಿಸಲಾಗಿದೆ. ಎಚ್ಚರಿಕೆ: HSN 2523 ಗೆ 22 Sep 2025 ರಿಂದ
+            18% GST ಇದೆ, ಆದರೆ ಈ ಬಿಲ್‌ನಲ್ಲಿ 28% ಹಾಕಲಾಗಿದೆ. ನೀವು <strong>₹3,400</strong> ಹೆಚ್ಚುವರಿ ಪಾವತಿಸುತ್ತಿರಬಹುದು. ಸರಿಪಡಿಸಿದ ಬಿಲ್ ಕೇಳಿ.
+          </p>
+          <p className="mt-2 border-t border-gray-100 pt-2 text-[13px] leading-snug text-[#5B6470]">
+            Saved. Cement is 18% GST since 22 Sep 2025, but this bill charges 28%. You may be paying ₹3,400 extra. Ask for a
+            corrected bill.
+          </p>
+          <p className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-[#2E4A7D]/10 px-2 py-1 text-xs font-semibold text-[#2E4A7D]">
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            Source: Notification 9/2025-Central Tax (Rate)
+          </p>
+        </div>
+
+        <ol className="animate-rise space-y-1 pl-1 text-xs text-[#5B6470] motion-reduce:animate-none" style={step(1600)} aria-label="What MunimAI did">
+          {["Photo sharp enough to read", "Read 1 line item, re-checked every number in code", "Rate checked against the dated HSN table"].map((s) => (
+            <li key={s} className="flex items-center gap-1.5">
+              <Check className="h-3.5 w-3.5 text-[#1B7A68]" aria-hidden="true" />
+              {s}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </figure>
+  );
+}
 
 export function JudgeLandingPage() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleOpenTourTarget = async (target: string) => {
-    if (user) {
-      navigate(target);
-      return;
-    }
+  const open = async (target: Target) => {
     setBusy(true);
+    setError(null);
     try {
-      await login("ca@demo.munimai.local", "demo-ca-pass");
-      navigate(target);
+      if (!user) await login(DEMO_EMAIL, DEMO_PASSWORD);
+      if ("path" in target) {
+        navigate(target.path);
+        return;
+      }
+      const businesses = await apiFetch<{ id: string; legal_name: string }[]>("/api/v1/businesses");
+      const kittur = businesses.find((b) => b.legal_name.startsWith("Kittur")) ?? businesses[0];
+      navigate(kittur ? `/app/clients/${kittur.id}/${target.tab}` : "/app");
+    } catch {
+      setError("The demo login did not go through. Refresh the page, or sign in with the demo details below.");
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F3F4F6] text-gray-900">
-      <div className="bg-[#2E4A7D] text-white text-xs px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-medium">
-          DEMO INSTANCE · Synthetic MSME businesses &amp; simulated GSTN/NIC sandbox (no real portal submissions)
-        </span>
-        <SandboxBadge />
+    <div className="min-h-screen bg-white text-gray-900">
+      <div className="bg-[#2E4A7D] px-5 py-2 text-center text-xs font-medium text-white sm:text-left">
+        Demo instance with synthetic businesses. GST and e-way bill systems are simulated; nothing is filed for real.
       </div>
 
-      <main className="max-w-5xl mx-auto px-6 py-12 space-y-10">
-        <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#6E1A26] text-white font-heading text-xl font-bold">
-                M
-              </span>
-              <div>
-                <h1 className="font-heading text-2xl font-bold text-[#6E1A26]">
-                  MunimAI — Agentic GST, ITC &amp; E-Way Copilot
-                </h1>
-                <p className="text-sm text-[#5B6470]">
-                  MunimAI prepares. The business owner decides. The accountant files.
-                </p>
-              </div>
-            </div>
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#6E1A26] font-heading text-base font-bold text-white">M</span>
+          <span className="font-heading text-lg font-bold text-[#6E1A26]">MunimAI</span>
+        </div>
+        <nav className="flex items-center gap-1 text-sm">
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 font-medium text-[#5B6470] hover:bg-gray-100 hover:text-gray-900">
+            <Github className="h-4 w-4" aria-hidden="true" />
+            Source
+          </a>
+          <button type="button" onClick={() => navigate("/login")} className="rounded-md px-3 py-2 font-medium text-[#5B6470] hover:bg-gray-100 hover:text-gray-900">
+            Sign in
+          </button>
+        </nav>
+      </header>
 
-            <div className="flex flex-wrap gap-2">
+      <main>
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-6 lg:grid-cols-[1.15fr_0.85fr] lg:pt-12">
+          <div>
+            <h1 className="font-heading text-[2.4rem] font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl xl:text-[3.4rem]">
+              <span className="block text-[#6E1A26]">MunimAI prepares.</span>
+              <span className="block text-gray-900">The owner decides.</span>
+              <span className="block text-[#2E4A7D]">The accountant files.</span>
+            </h1>
+            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[#4A525C]">
+              A GST copilot for India's small shops. Owners forward bill photos and voice notes on chat, in Kannada, Hindi or English.
+              MunimAI checks every rupee against cited rules, chases suppliers only with the owner's OK, and hands the accountant a
+              return that is ready to file.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 disabled={busy}
-                onClick={() => void handleOpenTourTarget("/app")}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#6E1A26] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#57141E] disabled:opacity-60"
+                onClick={() => void open({ path: "/app" })}
+                className="rounded-lg bg-[#6E1A26] px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-[#57141E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6E1A26] disabled:opacity-60"
               >
-                {user ? "Open Workspace" : "Launch Demo Accountant Workspace"}
-                <ArrowRight className="w-4 h-4" />
+                {busy ? "Opening the demo..." : user ? "Open the workspace" : "Open the live demo"}
               </button>
               <button
                 type="button"
-                onClick={() => navigate("/login")}
-                className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                disabled={busy}
+                onClick={() => void open({ path: "/app/simulator" })}
+                className="rounded-lg px-4 py-3.5 text-base font-semibold text-[#6E1A26] ring-1 ring-[#6E1A26]/25 hover:bg-[#6E1A26]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#6E1A26] disabled:opacity-60"
               >
-                Manual Login
+                Try it as the shop owner
               </button>
             </div>
+            {error && (
+              <p role="alert" className="mt-3 text-sm font-medium text-[#C2410C]">
+                {error}
+              </p>
+            )}
+            <p className="mt-5 text-sm text-[#5B6470]">
+              One click signs you in as the demo accountant. To sign in by hand, use {DEMO_EMAIL} with password {DEMO_PASSWORD}.
+            </p>
           </div>
+          <HeroChat />
+        </section>
 
-          <div className="rounded-xl border border-[#E8971A]/50 bg-[#E8971A]/10 p-4 text-xs text-gray-800 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <strong className="font-semibold">Demo Credentials (Month-End Seeded State):</strong>{" "}
-              <span className="font-mono">ca@demo.munimai.local</span> /{" "}
-              <span className="font-mono">demo-ca-pass</span> · Business:{" "}
-              <strong>Kittur Cement &amp; Hardware (Hubballi, Karnataka)</strong>
-            </div>
-            <span className="text-[#5B6470]">
-              Shared month-end snapshot · Live bill uploads &amp; rules Q&amp;A enabled
-            </span>
+        <section className="border-t border-gray-200 bg-[#FAFAF9]">
+          <div className="mx-auto max-w-6xl px-5 py-14">
+            <h2 className="font-heading text-2xl font-bold text-gray-900">One month at Kittur Cement and Hardware</h2>
+            <p className="mt-2 max-w-[40rem] text-[#5B6470]">
+              The demo business is fictional, but every figure below is computed by the product and pinned by our end-to-end tests.
+            </p>
+            <table className="mt-8 w-full border-collapse text-left">
+              <caption className="sr-only">Events in the demo month and their effect in rupees</caption>
+              <thead>
+                <tr className="border-b-2 border-[#6E1A26] text-sm text-[#5B6470]">
+                  <th scope="col" className="w-20 py-2 pr-4 font-semibold">Date</th>
+                  <th scope="col" className="py-2 pr-4 font-semibold">What MunimAI did</th>
+                  <th scope="col" className="py-2 text-right font-semibold">Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LEDGER.map((row) => (
+                  <tr key={row.date} className="border-b border-gray-200 align-top">
+                    <td className="py-3.5 pr-4 text-sm font-semibold tabular-nums text-gray-900">{row.date}</td>
+                    <td className="py-3.5 pr-4 text-[15px] leading-snug text-gray-800">{row.what}</td>
+                    <td
+                      className={`py-3.5 text-right text-[15px] font-semibold tabular-nums ${
+                        row.tone === "risk" ? "text-[#C2410C]" : row.tone === "ok" ? "text-[#1B7A68]" : "text-[#5B6470]"
+                      }`}
+                    >
+                      {row.amount}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </section>
 
-        <section className="space-y-4">
-          <h2 className="font-heading text-lg font-bold text-[#6E1A26]">6-Step Guided Tour</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {TOUR_STEPS.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.title}
-                  className="bg-white rounded-xl border border-gray-200 p-5 flex flex-col justify-between gap-4 hover:border-[#6E1A26]/40 transition-colors"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-[#6E1A26]">
-                      <Icon className="w-4 h-4" />
-                      <h3 className="font-heading text-sm font-bold">{step.title}</h3>
-                    </div>
-                    <p className="text-xs text-[#5B6470] leading-relaxed">{step.desc}</p>
+        <section className="mx-auto grid max-w-6xl gap-12 px-5 py-14 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-gray-900">Go straight to a screen</h2>
+            <ul className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
+              {SCREENS.map((s) => (
+                <li key={s.label} className="flex items-center justify-between gap-4 py-3.5">
+                  <div>
+                    <div className="font-semibold text-gray-900">{s.label}</div>
+                    <div className="text-sm text-[#5B6470]">{s.note}</div>
                   </div>
                   <button
                     type="button"
                     disabled={busy}
-                    onClick={() => void handleOpenTourTarget(step.target)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E4A7D] hover:underline"
+                    onClick={() => void open(s.target)}
+                    className="shrink-0 rounded-md px-3 py-1.5 text-sm font-semibold text-[#2E4A7D] ring-1 ring-[#2E4A7D]/25 hover:bg-[#2E4A7D]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2E4A7D] disabled:opacity-60"
                   >
-                    Open in App <ArrowRight className="w-3.5 h-3.5" />
+                    Open
                   </button>
-                </div>
-              );
-            })}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-gray-900">Built so a person decides</h2>
+            <ul className="mt-6 space-y-4">
+              {GUARANTEES.map((g, i) => {
+                const Icon = i === 1 ? ShieldCheck : i === 2 ? Landmark : Check;
+                return (
+                  <li key={g} className="flex gap-3 text-[15px] leading-snug text-gray-800">
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#1B7A68]" aria-hidden="true" />
+                    {g}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-gray-200">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-[#5B6470]">
+          <span>Team InnovationIRL, KLE Technological University, Hubballi. Tech4Bharat 2026, problem statement 3.1.</span>
+          <span>Not legal or tax advice. The accountant decides.</span>
+        </div>
+      </footer>
     </div>
   );
 }

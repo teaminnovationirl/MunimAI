@@ -42,9 +42,16 @@ Last updated: 16 Dec 2026 (session 1, Claude Code, Opus 5.5).
 ## Work queue (in order; tick when done and verified)
 
 - [x] 0. Verify baseline, fix CSP `font-src` (backend/app/main.py).
-- [ ] 1. Git init, LICENSE, .gitignore hardening, secret scan, first commit, push to GitHub.
-- [ ] 2. Gemini live provider (`backend/app/llm/providers/gemini.py`) + tests with respx; wire in gateway.
-- [ ] 3. Dockerfile + entrypoint (bundled Postgres) + `scripts/deploy_hf.py`; build locally; deploy.
+- [x] 1. Git init, LICENSE, .gitignore/.gitattributes, secret scan, commits. **Push blocked**: local
+      GitHub login `Sagar-58` gets 403 on `teaminnovationirl/MunimAI`; user must add Sagar-58 as
+      collaborator (or log in as the org account), then `git push -u origin main`.
+- [x] 2. Gemini live provider (`backend/app/llm/providers/gemini.py`, 8 respx tests, 92 total pass).
+      Live only for `LLM_LIVE_PURPOSES` (default `extract_invoice`); demo sample bills always use
+      golden fixtures. Verify a key with `uv run python -m scripts.check_llm` (from backend/).
+- [~] 3. `Dockerfile`, `deploy/entrypoint.sh`, `deploy/deploy_hf.py`, `deploy/hf_space_README.md` written.
+      Docker Desktop is not running locally, so the image is built by HF. Deploy needs `HF_TOKEN` in
+      `.env`, then: `uv run --project backend --with huggingface_hub python deploy/deploy_hf.py`.
+      Judges must use the `https://<owner>-munimai.hf.space` URL (the HF page iframe blocks cookies).
 - [ ] 4. UI polish (frontend-design): story-driven judge landing, humanised agent feed, chat autoscroll.
 - [ ] 5. E2E: Playwright specs in `frontend/e2e/` (golden flow) + `backend/scripts/smoke.py` for the live URL.
 - [ ] 6. GitHub Actions CI (backend with Postgres service, frontend lint/test/build).

@@ -2,7 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bot, Image as ImageIcon, Send, User } from "lucide-react";
 import { apiFetch } from "../../api/client";
+import { describeAgentEvent, type FeedTone } from "../../lib/agentFeed";
 import { formatDateTimeIst } from "../../lib/format";
+
+const TONE_RULE: Record<FeedTone, string> = {
+  risk: "border-[#C2410C]",
+  ok: "border-[#1B7A68]",
+  agent: "border-[#6E1A26]",
+  sandbox: "border-[#2E4A7D]",
+  neutral: "border-gray-300",
+};
+
+const ACTOR_LABEL: Record<string, string> = {
+  AGENT: "MunimAI agent",
+  USER: "a person",
+  SYSTEM: "system",
+  SANDBOX: "sandbox",
+};
 
 interface Persona {
   id: string;
@@ -53,6 +69,7 @@ export function SimulatorPage() {
   const [text, setText] = useState("");
   const [sampleId, setSampleId] = useState("");
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const threadRef = useRef<HTMLDivElement | null>(null);
 
   const { data: personasData } = useQuery({
     queryKey: ["sim-personas"],
@@ -114,7 +131,15 @@ export function SimulatorPage() {
   const feed = threadData?.agent_feed ?? [];
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView?.({ behavior: "smooth" });
+    // Pin the thread to the newest message; repeat once after bill thumbnails load and grow it.
+    const el = threadRef.current;
+    if (!el) return undefined;
+    const toBottom = () => {
+      el.scrollTop = el.scrollHeight;
+    };
+    toBottom();
+    const timer = window.setTimeout(toBottom, 500);
+    return () => window.clearTimeout(timer);
   }, [messages.length, selectedPhone]);
 
   return (
@@ -162,7 +187,7 @@ export function SimulatorPage() {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F3F4F6]">
+        <div ref={threadRef} className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F3F4F6]">
           {messages.length === 0 ? (
             <div className="text-center text-xs text-[#5B6470] py-8">
               No messages in this inbox yet.
@@ -306,20 +331,31 @@ export function SimulatorPage() {
           {feed.length === 0 ? (
             <div className="text-center text-[#5B6470] py-8">Agent steps will appear here.</div>
           ) : (
-            feed.map((item) => (
-              <div key={item.id} className="rounded-lg border border-gray-200 bg-gray-50 p-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-gray-900">{item.action}</span>
-                  <span className="rounded bg-[#2E4A7D]/10 px-1.5 py-0.5 text-[10px] font-semibold text-[#2E4A7D]">
-                    {item.actor_type}
-                  </span>
+            feed.map((item) => {
+              const ev = describeAgentEvent(item.action, item.data);
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-r-lg border-l-[3px] bg-gray-50 py-2 pl-3 pr-2.5 ${TONE_RULE[ev.tone]}`}
+                  title={item.action}
+                >
+                  <div className="text-[13px] font-semibold leading-snug text-gray-900">{ev.title}</div>
+                  {ev.detail && <div className="mt-0.5 text-[12px] leading-snug text-[#5B6470]">{ev.detail}</div>}
+                  {ev.facts.length > 0 && (
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {ev.facts.map((f) => (
+                        <span key={f} className="rounded bg-white px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-gray-800 ring-1 ring-gray-200">
+                          {f}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-1 text-[11px] text-gray-500">
+                    {formatDateTimeIst(item.at)} · {ACTOR_LABEL[item.actor_type] ?? item.actor_type.toLowerCase()}
+                  </div>
                 </div>
-                <div className="text-[11px] text-[#5B6470] mt-1 break-all">
-                  {JSON.stringify(item.data)}
-                </div>
-                <div className="text-[10px] text-gray-400 mt-1">{formatDateTimeIst(item.at)}</div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </aside>
