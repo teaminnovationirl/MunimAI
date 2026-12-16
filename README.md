@@ -1,265 +1,149 @@
 # MunimAI
 
-Multilingual (**English / Kannada / Hindi**) agentic GST, Input Tax Credit (ITC) reconciliation, E-Way Bill readiness, and month-end return filing copilot for Indian MSMEs and their chartered accountants.
+**MunimAI prepares. The owner decides. The accountant files.**
 
-MunimAI enforces a strict split-trust workflow: **MunimAI prepares** (OCR extraction, deterministic statutory validation, ITC matching, Rule 88A tax set-off, and GSTR-1/3B drafts), **the business owner decides** (confirming low-confidence fields, dispatch details, and supplier/transporter approvals in chat), and **the accountant files** (auditing findings side-by-side, checking 2B variances, and filing into the simulated government sandbox via typed confirmation).
+A WhatsApp-first agentic copilot for GST, input tax credit (ITC) and e-way bills, built for India's micro-enterprises
+and the local accountants who serve them. Tech4Bharat 2026 (GAVS), problem statement 3.1, Agentic AI.
+Team InnovationIRL, KLE Technological University, Hubballi.
 
----
+- **Live demo:** _added after deployment_ (one-click demo login on the landing page)
+- **Demo login:** `ca@demo.munimai.local` / `demo-ca-pass`
+- All businesses, GSTINs and bills are synthetic. GST and e-way bill systems are simulated; nothing is filed for real.
 
-## Core Features
+![Landing page](docs/screenshots/01-landing.png)
 
-- **Multilingual Bill & Dispatch Capture (`en` / `kn` / `hi`):**
-  - Web Chat Simulator and document upload endpoints accept invoice photos, multi-page PDFs, interactive buttons, and voice notes (`MockSpeechProvider`).
-  - Image preprocessing normalizes uploads to RGB JPEG (`sha256` deduplicated in `media_blobs`), runs a Variance-of-Laplacian blur gate (`QUALITY_BLUR_MIN`), renders PDFs with `pypdfium2`, and runs stateful **LangGraph** workflows (`capture`, `dispatch`) with confirmation interrupts on low-confidence extractions or missing transport slots.
-  - Multilingual YAML message catalogs (`app/i18n/messages.{en,kn,hi}.yaml`) enforce key parity, placeholder parity, and 20-character interactive button limits.
+## The problem
 
-- **Deterministic GST Domain Engine (`backend/app/domain/`):**
-  - Strictly typed (`pyright` strict) pure-Python calculations with zero framework or database imports.
-  - Uses integer paise (`BIGINT` / `int`) for currency and basis points (`bp`, e.g., `18% = 1800`) for tax rates—eliminating floating-point drift in money paths.
-  - Implements GSTIN checksum & taxpayer classification, invoice number normalization, CGST/SGST vs. IGST supply-type math, date-effective HSN lookups (`hsn_rates`), FY & statutory due-date calculation, `V001`–`V020` purchase/sale validations, `E001`–`E013` E-Way checks, explicit entity state transition tables, and **Rule 88A** optimal ITC utilization.
+A shop just above the GST threshold pays an accountant Rs 1,500 to 3,000 per filing and its owner still loses
+15 to 20 hours a month. Bills sit in a bag until the accountant collects them, so a wrong tax rate is noticed after it
+is paid. Input tax credit is lost when a supplier forgets to upload an invoice. E-way bills are made at the last minute
+and lorries are held at checkpoints. Rules change often, and the owner rarely understands the return filed in his name.
 
-- **ITC Reconciliation & Payload-Bound Approval Gates:**
-  - Reconciles book purchases against **IMS Live** and **GSTR-2B** snapshots over HTTP via `GstnClient`, classifying exact matches, fuzzy invoice-number matches, GSTIN slips, wrong tax heads, and missing portal filings.
-  - Drafts localized supplier nudges post-checked against deterministic numbers (`INV-01`, falling back to templates on mismatch).
-  - External side effects (sending supplier nudges, transporter messages, issuing E-Way bills, filing returns) require a compare-and-set transition from `PENDING` to `APPROVED` (`app/services/approvals.py`) verified against canonical `payload_sha256` inside `execute_approval`. A database `CHECK` constraint (`outbound_approval_required_chk`) blocks `SUPPLIER`/`TRANSPORTER` rows in `outbound_messages` without an `approval_id`.
+## What MunimAI does
 
-- **Sandbox E-Way Bill Issuance & Month-End Return Workflows:**
-  - Builds NIC v1.03–shaped JSON payloads, computes seed/Haversine pincode distance, issues 12-digit sandbox E-Way bill numbers (`9...`) via `EwbClient`, schedules transporter notifications and expiry reminders (`valid_upto - 4h`), and supports delivery completion.
-  - Generates **GSTR-1** drafts (with B2B/B2CS/HSN summaries and CSV register exports) and **GSTR-3B** drafts (Rule 88A set-off matrix, portal 2B vs. books reconciliation, and counterfactual tax savings).
-  - Enforces inputs-hash staleness checks and typed-confirmation filing (`FILE GSTR1 <period>`, `FILE GSTR3B <period>`) into the isolated `/sandbox` API.
+| Agent | What it does, in the moment |
+|---|---|
+| **Bill capture** | The owner forwards a bill photo or voice note on chat. A quality gate refuses blurry photos before any AI call. A vision model reads the fields; deterministic code re-checks GSTIN checksums, arithmetic and the dated HSN rate, and replies in the owner's language with a citation. |
+| **ITC reconciliation and supplier follow-up** | Matches the books against the supplier-side IMS and GSTR-2B every day, shows rupees at risk by reason, and drafts a polite reminder in the owner's language. Nothing is sent until the owner taps Approve. |
+| **E-way bill readiness** | Spots sales that need an e-way bill, asks for the lorry number by chat or voice, validates it (13 checks), computes distance and validity to the IST midnight rule, builds NIC-shaped JSON and, after approval, gets a bill number from the sandbox. |
+| **Rules and vernacular explainer** | Answers GST questions as of a date from an effective-dated corpus of official notifications. Every answer quotes its source verbatim; with no source it stays silent and escalates to the accountant. |
+| **Return preparation** | Drafts GSTR-1 and GSTR-3B with the Rule 88A set-off order. The accountant approves and files in the sandbox by typing a confirmation such as `FILE GSTR3B 2026-11`. |
 
-- **Cited Rules Q&A with Quote Grounding & Escalation (`app/rag/`):**
-  - Indexes statutory acts, rules, notifications, circulars, and advisories in PostgreSQL using `tsvector` + `GIN` (`websearch_to_tsquery` with sanitized token-OR fallback), filtered by effective date (`effective_from` / `effective_to`).
-  - `verify_rule_answer` enforces **cited-or-silent** answers: every citation must supply an exact **8–40 word** verbatim quote present in the retrieved chunk plus verified number provenance (`INV-01` / `INV-05`). Missing sources automatically generate an accountant escalation (`NO_SOURCE`).
+The accountant works in a multi-client web workspace sorted by urgency; the owner never needs a login.
 
-- **Security, Safety & Tamper-Evident Audit:**
-  - **INV-04 Credential Guard:** Multilingual detection (`en`/`kn`/`hi`) rejects and redacts GST/EWB portal passwords, PINs, or OTPs to `[REDACTED]`, warns the owner, and logs an audit event.
-  - **INV-15 Channel Allow-List:** Outbound WhatsApp sends check `WHATSAPP_ALLOWED_RECIPIENTS`; non-allow-listed or offline targets route cleanly to `ROUTED_TO_SIM`.
-  - **Append-Only Hash-Chained Audit Log:** `audit_log` rows are SHA-256 chained per business (`prev_hash` -> `hash`) inside the mutating DB transaction and protected by the PostgreSQL trigger `trg_audit_log_append_only` (`prevent_audit_log_mutation()`).
-  - **Auth & Isolation:** Argon2id password hashing, `itsdangerous`-signed session cookies, double-submit CSRF tokens, `X-Sandbox-Key` isolation, and per-business authorization (`authorize_business`) returning `404` for unauthorized IDs.
+## One month in the demo, in rupees
 
----
+The demo business is Kittur Cement and Hardware, Hubballi (fictional). Every figure is computed by the product and
+pinned by the golden-scenario tests in [backend/tests/golden](backend/tests/golden).
 
-## System Architecture & Repository Layout
+| Date | What happened | Effect |
+|---|---|---|
+| 12 Nov | Cement bill charged 28% GST where 18% applies since 22 Sep 2025 (Notification 9/2025-CT (Rate)) | ₹3,400 overcharge flagged |
+| 14 Nov | Blurry photo refused before any AI call; the retake was saved | No wasted model call |
+| 18 Nov | Wrong lorry number caught; sandbox e-way bill valid till 19 Nov 23:59, 100 km | Truck leaves compliant |
+| 8 Dec | Three suppliers had not uploaded bills before the GSTR-1 date | ₹34,200 credit at risk |
+| 10 Dec | Owner approved one reminder in Kannada; the supplier uploaded | ₹21,600 credit kept |
+| 15 Dec | GSTR-3B with Rule 88A set-off, filed by the accountant in the sandbox | Cash tax ₹19,010 instead of ₹40,610 |
 
-### Directory Tree
+| Owner chat with the agent feed | Reconciliation |
+|---|---|
+| ![Simulator](docs/screenshots/07-simulator.png) | ![Reconciliation](docs/screenshots/04-recon.png) |
+| **GSTR-3B with Rule 88A set-off** | **Sandbox e-way bill** |
+| ![Returns](docs/screenshots/06-returns.png) | ![E-way bills](docs/screenshots/05-eway.png) |
 
-```text
-munimai/
-├── .env.example                 # Environment variable template (dev, sandbox, mock LLM/speech)
-├── Makefile                     # Convenience targets (up, down, dev, seed, test, check, types, fmt)
-├── docker-compose.yml           # Local Postgres service (pgvector/pgvector:pg16) & app container
-├── docs/
-│   ├── architecture.md          # Component boundaries and P0 design summary
-│   └── DECISIONS.md             # Logged environment and implementation decisions
-├── data/
-│   ├── seeds/                   # Statutory master data (HSN rates, pincodes, distances, rule params, demo scenario)
-│   ├── demo_media/              # Synthetic invoice JPEGs, samples index, and voice manifest
-│   └── eval/                    # Degraded image fixtures & ground-truth evaluation JSON
-├── backend/
-│   ├── alembic.ini              # Alembic configuration (script_location = migrations)
-│   ├── pyproject.toml           # Python 3.12 dependencies, ruff, pyright, pytest & coverage config
-│   ├── migrations/
-│   │   ├── env.py               # Excludes LangGraph checkpoint tables from autogenerate diffs
-│   │   └── versions/
-│   │       └── 0001_baseline.py # 38 tables across public + sandbox schemas, GIN FTS & audit triggers
-│   ├── scripts/
-│   │   ├── seed.py              # Idempotent rules, demo accounts, sandbox & timeline seeder
-│   │   ├── ingest_rules.py      # CLI to chunk and ingest rules corpus manifests into PostgreSQL
-│   │   ├── gen_bill_images.py   # Synthetic bill image, eval fixture, and voice manifest generator
-│   │   └── export_openapi.py    # Exports FastAPI OpenAPI JSON for frontend TypeScript codegen
-│   ├── app/
-│   │   ├── main.py              # FastAPI app factory, CSP/headers, router wiring, lifespan worker & SPA static serving
-│   │   ├── core/                # config, IST/UTC AppClock, argon2/itsdangerous/INV-04 security, structlog, RFC 9457 errors
-│   │   ├── db/models/           # Synchronous SQLAlchemy 2.0 ORM models (tenancy, documents, recon, rules, messaging, workflow, ops)
-│   │   ├── domain/              # Pure statutory math & state machines (gstin, money, taxmath, rates, setoff, matching, eway_rules)
-│   │   ├── channels/            # ChannelGateway (inbound dedupe on channel+provider_message_id), WebSim & WhatsApp adapters
-│   │   ├── conversation/        # Message routing, deterministic command handling & LangGraph invocation hooks
-│   │   ├── agents/              # LangGraph capture, dispatch & month-end workflows + PostgresSaver checkpointer
-│   │   ├── llm/                 # LLMGateway (mock/record/replay/live modes, budget cap, cassettes, INV-01 post-check, prompts)
-│   │   ├── rag/                 # Rules corpus ingestion, date-effective Postgres FTS retrieval, quote verifier & Q&A
-│   │   ├── speech/              # SpeechProvider protocol & MockSpeechProvider
-│   │   ├── jobs/                # PostgreSQL FOR UPDATE SKIP LOCKED worker, advisory locks, IST scheduler & handlers
-│   │   ├── services/            # Validation, recon, nudges, approvals, eway, returns_gstr1/3b, audit, media, demo autopilot
-│   │   ├── integrations/        # HTTP clients (GstnClient, EwbClient) talking strictly to SANDBOX_BASE_URL
-│   │   ├── sandbox/             # Isolated /sandbox/* FastAPI router & models in PostgreSQL schema "sandbox"
-│   │   └── api/routers/         # REST API under /api/v1/* + /health and /ready probes
-│   └── tests/                   # Unit (incl. Hypothesis), Phase 1–3 integration, INV-01..15 invariants & Section 16 Golden E2E
-└── frontend/
-    ├── package.json             # React 19, Vite, Tailwind, TanStack Query, Vitest & ESLint config
-    ├── vite.config.ts           # Vite dev server (:5173 proxy -> :8000) & Vitest jsdom test config
-    ├── tests/                   # Formatting & UI component tests
-    └── src/
-        ├── App.tsx              # Protected SPA router (/, /login, /app/*)
-        ├── api/                 # openapi-fetch client & OpenAPI-generated schema.d.ts
-        ├── app/                 # AuthContext (session + CSRF) & navigation Layout
-        ├── components/          # MoneyCell, StatusBadge, SandboxBadge, CitationPopover
-        └── features/            # judge, auth, clients (workspace + bill drawer), simulator, approvals, recon, eway, returns, rules, audit, demo
+## Built so a person decides
+
+These are enforced in code and each has a test in
+[backend/tests/integration/test_invariants.py](backend/tests/integration/test_invariants.py):
+
+- **Numbers come from code.** Money is integer paise and rates are basis points. AI only extracts fields and drafts
+  wording; any number in generated text is checked against computed values, with a template fallback.
+- **Approval before any side effect.** Supplier and transporter messages, e-way bills and filings run only from an
+  approved, unexpired approval whose payload hash matches. A database constraint blocks unapproved outbound rows.
+- **Cited or silent.** Rule-dependent output carries a verbatim quote from an official document, or escalates.
+- **Tamper-evident audit.** Every state change is written in the same transaction to a hash-chained, append-only log
+  (a database trigger blocks updates and deletes). The accountant can re-verify the chain from the UI.
+- **Safety.** Portal passwords and OTPs typed into chat are erased and the owner is warned. Tenants are isolated
+  (foreign IDs return 404). Government systems are reached only through an HTTP sandbox boundary.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Channels
+    O[Owner on WhatsApp / chat simulator]
+    A[Accountant web workspace]
+  end
+  O --> GW[Channel gateway\ndedupe + credential guard]
+  GW --> Q[(Postgres job queue\nSKIP LOCKED)]
+  Q --> AG[LangGraph agents\ncapture, dispatch, month end]
+  A --> API[FastAPI /api/v1]
+  API --> SVC[Services\nrecon, nudges, approvals, e-way, returns]
+  AG --> SVC
+  AG --> LLM[LLM gateway\nmock / replay / Gemini live]
+  SVC --> DOM[Pure domain engine\nGSTIN, tax maths, Rule 88A, e-way rules]
+  SVC --> RAG[Rules retrieval\neffective-dated, quote-verified]
+  SVC --> APR{Approval gate\nCAS + payload hash}
+  APR --> INT[Integration clients over HTTP]
+  INT --> SBX[Simulated GSTN and NIC sandbox]
+  SVC --> AUD[(Hash-chained audit log)]
 ```
 
-### End-to-End Request & Worker Flow
+More detail: [docs/architecture.md](docs/architecture.md). Design decisions: [docs/DECISIONS.md](docs/DECISIONS.md).
 
-1. **Single-Host HTTP Serving (`backend/app/main.py`):** FastAPI registers `/health`, `/ready`, `/sandbox/*`, `/api/v1/*`, security headers (`CSP`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`), and serves the compiled production SPA from `frontend/dist/` at `/` (falling back to `index.html` for client-side routes).
-2. **Inbound Dedupe & Background Job Worker (`channels/` -> `jobs/`):** Simulator/webhook events enter `ChannelGateway.ingest_inbound`, which inserts into `inbound_messages` (`ON CONFLICT DO NOTHING` on `(channel, provider_message_id)`) and enqueues a `process_inbound` job. During FastAPI `lifespan`, `BackgroundWorker` polls `jobs` using `SELECT ... FOR UPDATE SKIP LOCKED`, acquires a per-business `pg_try_advisory_xact_lock`, executes registered job handlers inside nested savepoints, retries with exponential backoff, and updates `worker_heartbeat` (monitored by `/ready`).
-3. **Orchestration & State Persistence (`conversation/` -> `agents/` -> `services/`):** The conversation router applies the `INV-04` credential guard, executes deterministic actions or resumes interrupted **LangGraph** threads (`capture` / `dispatch`) backed by `PostgresSaver` checkpoint tables, and delegates statutory calculations to `app/domain/`.
-4. **Approval-Gated External & Sandbox Calls (`services/approvals.py` -> `integrations/` -> `sandbox/`):** Outbound third-party actions and filings commit inside `execute_approval` only after verifying `status == "APPROVED"` and matching `payload_sha256`. Government GSTN/NIC interactions travel over HTTP via `GstnClient` / `EwbClient` (`X-Sandbox-Key`) to `/sandbox/*`, backed by isolated `schema="sandbox"` tables.
+## Tech stack
 
----
+| Layer | Choice |
+|---|---|
+| Agents and API | Python 3.12, FastAPI, LangGraph with the Postgres checkpointer, Pydantic v2 |
+| Data | PostgreSQL (ledgers, job queue, audit log, full-text rules search), SQLAlchemy 2, Alembic |
+| AI | LLM gateway with mock, record/replay and live modes; Google Gemini for bill reading; per-day budget cap |
+| Documents | OpenCV quality gate, Pillow, pypdfium2, rapidfuzz invoice matching |
+| Frontend | React 19, TypeScript strict, Vite, Tailwind, TanStack Query, generated OpenAPI types, Noto Sans Kannada and Devanagari |
+| Quality | pytest + Hypothesis, pyright strict on the domain, ruff, Vitest, Playwright, GitHub Actions |
+| Deploy | One Docker image (API, worker, SPA, bundled Postgres) on Hugging Face Spaces |
 
-## Tech Stack Summary
+## Tests
 
-| Layer | Technologies |
-| --- | --- |
-| **Backend API & Agents** | Python `3.12`, FastAPI, Uvicorn, Pydantic v2, `pydantic-settings`, LangGraph (`PostgresSaver`), `structlog`, `httpx`, `tenacity` |
-| **Persistence & Search** | PostgreSQL (`psycopg` v3 sync + `psycopg-pool`), SQLAlchemy 2.0, Alembic (`0001_baseline`), Postgres `tsvector` + `GIN`, `pgcrypto` |
-| **Document & Domain Processing** | `opencv-python-headless`, `pillow`, `imagehash`, `pypdfium2`, `rapidfuzz`, `pyyaml`, `argon2-cffi`, `itsdangerous` |
-| **Frontend SPA** | React 19, TypeScript `5.7`, Vite, Tailwind CSS `3.4`, TanStack Query v5, React Router v7, `react-hook-form`, `zod`, `openapi-typescript`, `lucide-react`, `@fontsource` |
-| **Verification & Tooling** | `pytest`, `pytest-cov`, `hypothesis`, `respx`, `pyright` (strict on `app/domain`), `ruff`, `vitest`, `@testing-library/react`, `eslint` |
+| Suite | Count | What it proves |
+|---|---|---|
+| Backend (pytest) | 95 | Domain maths incl. property tests, 15 invariants, Section 16 golden scenario with exact paise, IDOR, idempotency |
+| Frontend unit (Vitest) | 9 | Money formatting, safety badges, typed filing confirmation, readable agent feed |
+| End to end (Playwright) | 12 | The judge journey on a seeded month and the safety guarantees through the real UI |
+| Smoke (`scripts/smoke.py`) | 6 checks | Health, readiness, login and a cited chat reply against any URL |
 
----
+## Run it
 
-## Local Setup & Running Instructions
-
-### Prerequisites
-
-- **Python `>=3.12,<3.13`** and **`uv`**
-- **Node.js** with **`npm`** (or **`pnpm`** matching `frontend/pnpm-lock.yaml`)
-- **PostgreSQL 16/18** (local instance or via `docker compose up -d db`)
-
-### 1. Environment Variables
-
-Copy `.env.example` to `.env` at the repository root and update database/secrets as needed:
+**With Docker (one command, no keys needed):**
 
 ```bash
-cp .env.example .env
+docker build -t munimai . && docker run -p 7860:7860 munimai
+# open http://localhost:7860 (first start seeds the demo month in about a minute)
 ```
 
-Key settings loaded by `app.core.config.Settings` (from `.env` at repo root):
-
-| Variable | Default (`.env.example`) | Purpose |
-| --- | --- | --- |
-| `APP_ENV`, `DEMO_MODE` | `dev`, `true` | Enables demo panel, Judge Landing page, and IST clock travel (`DEMO_MODE=true` requires demo credentials below unless `APP_ENV=test`) |
-| `DATABASE_URL` | `postgresql+psycopg://munim:munim@localhost:5432/munim` | Direct, non-pooled PostgreSQL DSN required for advisory locks & LangGraph checkpoints (see [docs/DECISIONS.md](docs/DECISIONS.md) for local Windows port `5433` / `munim_test` notes) |
-| `SECRET_KEY` | `dev-munimai-secret-key-change-in-prod` | `itsdangerous` cookie signing key |
-| `SANDBOX_BASE_URL`, `SANDBOX_API_KEY` | `http://localhost:8000/sandbox`, `dev-sandbox-key` | Simulated GSTN/NIC base URL and `X-Sandbox-Key` secret |
-| `DEMO_ADMIN_TOKEN`, `DEMO_ACCOUNTANT_PASSWORD`, `DEMO_ADMIN_PASSWORD` | `dev-admin-token`, `demo-ca-pass`, `demo-admin-pass` | Required tokens/passwords for sandbox admin endpoints and seeded demo users when `DEMO_MODE=true` |
-| `DEMO_SEED_STAGE` | `mid_month` | Initial seed stage (`start`, `mid_month`, or `month_end`) |
-| `LLM_MODE`, `LLM_DAILY_BUDGET_PAISE`, `LLM_CASSETTE_DIR` | `mock`, `50000`, `data/llm_cassettes` | Zero-key `mock` mode, `record`, `replay`, `replay_then_live`, or `live` |
-| `SPEECH_PROVIDER`, `CHANNELS_ENABLED` | `mock`, `web_sim` | Speech and messaging modes (`web_sim`, optionally `whatsapp` with `WHATSAPP_ALLOWED_RECIPIENTS`) |
-| `QUALITY_BLUR_MIN`, `BUSINESS_TZ`, `WORKER_ENABLED` | `80`, `Asia/Kolkata`, `true` | Photo blur threshold, business timezone, and background job worker toggle |
-
-### 2. Database Setup & Migrations
-
-Start PostgreSQL (for example via Docker Compose from repo root, or your local PostgreSQL service):
+**For development:** Python 3.12 with `uv`, Node 22 with `pnpm`, PostgreSQL 16+.
 
 ```bash
-docker compose up -d db
-```
-
-Install backend dependencies and apply the Alembic baseline migration (`backend/migrations/versions/0001_baseline.py`):
-
-```bash
-cd backend
-uv sync
-uv run alembic upgrade head
-```
-
-### 3. Seeding, Synthetic Media & Rule Ingestion (`backend/scripts/`)
-
-```bash
-cd backend
-
-# Option A: Seed demo database + sandbox + rules at a timeline stage (start | mid_month | month_end)
+cp .env.example .env                       # mock mode works with no API keys
+cd frontend && pnpm install && pnpm build  # the API serves the built SPA
+cd ../backend && uv sync && uv run alembic upgrade head
+uv run uvicorn app.main:app --port 8000    # then, in a second terminal:
 uv run python -m scripts.seed --stage=month_end
-
-# Option B: Re-ingest or force-rechunk rules corpus manifests independently
-uv run python -m scripts.ingest_rules --manifest tests/fixtures/rules_corpus/manifest.yaml
-
-# Optional: Regenerate synthetic bill JPEGs, eval images, and voice manifest in data/demo_media & data/eval
-uv run python -m scripts.gen_bill_images
-
-# Optional: Re-export OpenAPI schema JSON for frontend TypeScript typegen
-uv run python -m scripts.export_openapi --out ../frontend/openapi.json
 ```
 
-### 4. Build or Run the Frontend
+Live bill reading: set `LLM_PROVIDER=gemini`, `LLM_MODE=replay_then_live` and `LLM_API_KEY` in `.env`, then check
+with `uv run python -m scripts.check_llm`.
 
-From `frontend/` (`npm run ...` works directly against `frontend/package.json`; `pnpm` uses `frontend/pnpm-lock.yaml`):
+Checks: `uv run pytest`, `uv run ruff check .`, `uv run pyright` (backend); `pnpm lint`, `pnpm test`,
+`pnpm exec playwright test` with `E2E_BASE_URL` set (frontend).
 
-```bash
-cd frontend
-npm install
+## Business model
 
-# Build static production assets into frontend/dist/ (served by FastAPI at /)
-npm run build
-```
+Accountants are the channel. The workspace is free for an accountant's first clients, with a referral share after that;
+owners pay a small monthly fee (proposed Rs 199 to 299). If half the sorting arrives done, one accountant can serve
+more clients in the same hours. Production path: a GST Suvidha Provider partnership for portal data, owner-held
+credentials, and e-way JSON uploaded by a person.
 
-For Vite hot-reload during frontend development (proxies `/api`, `/sandbox`, `/health`, `/ready` to `http://localhost:8000` on port `5173`):
+## Licence
 
-```bash
-cd frontend
-npm run dev
-```
-
-### 5. Start the Backend Server
-
-```bash
-cd backend
-
-# Production / single-host mode (API + Sandbox + BackgroundWorker + built frontend/dist SPA)
-uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
-
-# Development mode with auto-reload
-uv run uvicorn app.main:app --reload --port 8000
-```
-
-Verify liveness and readiness probes:
-- `GET http://localhost:8000/health` → `{"status":"ok"}`
-- `GET http://localhost:8000/ready` → checks PostgreSQL connectivity, `alembic_version`, and `worker_heartbeat` freshness
-
-### 6. Demo & Judge Tour Usage
-
-Once FastAPI is running on `http://localhost:8000`:
-
-- **Judge Tour (`http://localhost:8000/`):** Opens `JudgeLandingPage`, featuring a 6-step guided walkthrough (Clients Overview, `P6` HSN 28% vs 18% catch, `S2` E-Way Bill sandbox issuance, IMS/2B reconciliation & `P2` nudge savings, Rule 88A GSTR-3B set-off & typed filing, and Vernacular Chat Simulator + Rules Q&A) with one-click demo authentication.
-- **Seeded Login Accounts (`http://localhost:8000/login`):**
-  - **Accountant 1 (3 MSME clients):** `ca@demo.munimai.local` / `demo-ca-pass` (`DEMO_ACCOUNTANT_PASSWORD`)
-  - **Accountant 2 (1 MSME client):** `ca2@demo.munimai.local` / `demo-ca-pass`
-  - **Demo Admin (Demo Panel `/app/demo` & Rules Admin `/app/rules-admin`):** `admin@demo.munimai.local` / `demo-admin-pass` (`DEMO_ADMIN_PASSWORD`)
-
----
-
-## Testing & Quality Checks
-
-### Backend (`cd backend`)
-
-> **Note:** If `DATABASE_URL` is not already set in your environment, `tests/conftest.py` defaults to `postgresql+psycopg://munim:munim@localhost:5433/munim_test`.
-
-```bash
-# Run full test suite (unit, Hypothesis property tests, Phase 1–3 integration, INV-01..15, Golden E2E)
-uv run pytest
-
-# Run tests with line coverage report (configured in pyproject.toml)
-uv run pytest --cov=app --cov-report=term-missing
-
-# Static type checking (strict mode enforced on app/domain/)
-uv run pyright
-
-# Linting and formatting checks
-uv run ruff check .
-uv run ruff format --check .
-```
-
-### Frontend (`cd frontend`)
-
-```bash
-# Unit & UI tests (Vitest + jsdom + @testing-library/react)
-npm test
-
-# TypeScript typecheck & ESLint
-npx tsc --noEmit
-npm run lint
-
-# Regenerate API TypeScript definitions from backend OpenAPI schema
-cd ../backend && uv run python -m scripts.export_openapi --out ../frontend/openapi.json && cd ../frontend && npm run types
-```
+MIT. MunimAI is not legal or tax advice; the accountant decides.
