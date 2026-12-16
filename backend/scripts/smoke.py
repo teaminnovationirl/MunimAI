@@ -55,7 +55,9 @@ def main() -> int:
             },
             headers={"X-CSRF-Token": csrf},
         )
-        results.append(check("send owner message", r.status_code in (200, 201, 202), str(r.status_code)))
+        results.append(
+            check("send owner message", r.status_code in (200, 201, 202), str(r.status_code))
+        )
 
         deadline = time.monotonic() + args.timeout
         reply = ""

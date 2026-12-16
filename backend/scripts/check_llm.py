@@ -38,8 +38,7 @@ def main() -> int:
         names = [
             m["name"].removeprefix("models/")
             for m in resp.json().get("models", [])
-            if "generateContent" in m.get("supportedGenerationMethods", [])
-            and "flash" in m["name"]
+            if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in m["name"]
         ]
         print("flash models with generateContent:", ", ".join(sorted(names)) or "(none)")
 
